@@ -10,10 +10,27 @@
 var application = require('uestc')();
 ```
 
-## Methods / 方法组
+## Static Fields / 静态字段
 
-Application 类型的所有公开方法。
+Application 类型的所有公开静态字段。
 
+无。
+
+## Instance Fields / 实例字段
+
+Application 类型的所有公开实例字段。
+
+无。
+
+## Static Methods / 静态方法
+
+Application 类型的所有公开静态方法。
+
+无。
+
+## Instance Methods / 实例方法
+
+Application 类型的所有公开实例方法。
 
 ### getLatestNotices / 获取最新公告
 
