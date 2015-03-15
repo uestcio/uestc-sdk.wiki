@@ -37,6 +37,60 @@ var password = '123456';
 var user = application.login(username, password);
 ```
 
+### searchForPerson / 查找人员
+
+获得含有指定信息的人员列表。
+
+Signature / 函数签名： 
+
+```csharp
+public List<Person> searchForPerson(string term);
+```
+
+* `term` 为 __人员信息__ （ string / 字符串 ），可以为全部或部分学号、全部或部分姓名、学院 / 部分名称等。
+* `返回值` 为 __含有该信息的人员列表__ （ List<[Person](Person)> / 人员列表 ）
+
+Example / 示例：
+
+```js
+var application; //已初始化
+var term = '2012019050';
+var people = application.searchForPerson(term); // 2012级通信5班的全体人员
+```
+
+
+### searchForCourse / 查找课程
+
+获得含有指定条件的课程列表。
+
+Signature / 函数签名： 
+
+```csharp
+public List<Person> searchForPerson(object options);
+```
+
+* `options` 为 __课程条件__ （ object / 对象 ）
+* `返回值` 为 __含有该信息的人员列表__ （ List<[Person](Person)> / 人员列表 ）
+
+options 的可能内容如下（ keys ）：
+
+* `name` : 课程全部或部分名称 （ string / 字符串 ）
+* `department` : 开课院系名称 （ string / 字符串 ）
+* `instructor` : 教师姓名 （ string / 字符串 ）
+* `grade` : 上课年级 （ string / 字符串 ），为入学年份如 2012 。
+* `type` : 课程类别 （ Enum<[Course](Course).types> / 课程类型枚举 ）
+
+Example / 示例：
+
+```js
+var application; //已初始化
+var options = {
+  name: '微积分',
+  instructor: '傅英定'
+};
+var courses = application.searchForCourse(options); // 傅英定教授开设的微积分课程列表
+```
+
 ### reset / 重置
 
 将当前的 Application 重新设置为初始状态。
