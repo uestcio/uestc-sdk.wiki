@@ -1,0 +1,37 @@
+# Application Class / 应用程序类型
+
+  系统的核心类型，用户业务逻辑与系统交互的主要接口。
+
+## Instantiation / 实例化
+
+可由 `uestc` 模块作为函数调用后直接产生。
+
+```js
+var application = require('uestc')();
+```
+
+## Methods / 方法组
+
+Application 类型的所有公开方法。
+
+### login / 登陆
+
+Signature / 函数签名： 
+
+```csharp
+public User login(string username, string password);
+```
+
+* `username` 为 __用户学号__ （string / 字符串）
+* `password` 为 __用户密码__ （string / 字符串）
+* `返回值` 为 __该学号对应的用户__ （[User](User) / 用户）
+
+Example / 示例：
+
+```js
+var application; //已初始化
+var username = '2012019050031';
+var password = '123456';
+var user = application.login(username, password);
+```
+
