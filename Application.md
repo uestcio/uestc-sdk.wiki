@@ -149,3 +149,26 @@ Example / 示例：
 var application; //已初始化
 application.reset();
 ```
+
+### subscribe / 订阅事件通知
+
+订阅该应用程序的指定事件通知。
+
+Signature / 函数签名： 
+
+```csharp
+public Subscription<typeof(type)> subscribe(Enum<Event.appTypes> type, Function<ErrorType error, Unknown data> callback);
+```
+
+* `type` 为 __订阅的通知类型__ （ Enum<Event.appTypes> / 用户订阅类型枚举 ）
+* `callback` 为 __订阅的回调函数__ （ Function<[ErrorType](ErrorType) error, Unknown data> / 参数为错误类型和不确定类型的函数 ），`data` 的类型依 `type` 确定。
+* `返回值` 为 __指定类型的订阅__ （ [Subscription](Subscription)<typeof(type)> / 与 type 的类型相关的订阅类型 ）
+
+Example / 示例：
+
+```js
+var application; //已初始化
+application.subscribe(Event.appTypes.noticeAnnouncement, function (error, notice) {
+  console.log('教务处发布了一篇名为' + notice.title + '的新公告');
+});
+```
