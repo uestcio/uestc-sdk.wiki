@@ -14,6 +14,28 @@ var application = require('uestc')();
 
 Application 类型的所有公开方法。
 
+
+### getLatestNotices / 获取最新公告
+
+获得一定数量的最新的公告列表。
+
+Signature / 函数签名： 
+
+```csharp
+public List<Notice> getLatestNotices(int limit, Enum<Notice.types> type=0);
+```
+
+* `limit` 为 __公告数量__ （ int / 整型 ），按公告发布时间由后向前计数。
+* `type` 为 __公告类型__ （ Enum<[Notice](Notice).types> / 公告类型枚举 ）
+* `返回值` 为 __小于或等于指定数量的公告列表__ （ List<[Notice](Notice)> / 公告列表 ）
+
+Example / 示例：
+
+```js
+var application; //已初始化
+var people = application.getLatestNotices(10, Notice.types.educationAdministartion);
+```
+
 ### login / 登陆
 
 获得学号和密码对应的用户。（会自动尝试登陆）
@@ -36,28 +58,6 @@ var username = '2012019050031';
 var password = '123456';
 var user = application.login(username, password);
 ```
-
-### searchForPerson / 查找人员
-
-获得含有指定信息的人员列表。
-
-Signature / 函数签名： 
-
-```csharp
-public List<Person> searchForPerson(string term);
-```
-
-* `term` 为 __人员信息__ （ string / 字符串 ），可以为全部或部分学号、全部或部分姓名、学院 / 部分名称等。
-* `返回值` 为 __含有该信息的人员列表__ （ List<[Person](Person)> / 人员列表 ）
-
-Example / 示例：
-
-```js
-var application; //已初始化
-var term = '2012019050';
-var people = application.searchForPerson(term); // 2012级通信5班的全体人员
-```
-
 
 ### searchForCourse / 查找课程
 
@@ -90,6 +90,29 @@ var options = {
 };
 var courses = application.searchForCourse(options); // 傅英定教授开设的微积分课程列表
 ```
+
+
+### searchForPerson / 查找人员
+
+获得含有指定信息的人员列表。
+
+Signature / 函数签名： 
+
+```csharp
+public List<Person> searchForPerson(string term);
+```
+
+* `term` 为 __人员信息__ （ string / 字符串 ），可以为全部或部分学号、全部或部分姓名、学院 / 部分名称等。
+* `返回值` 为 __含有该信息的人员列表__ （ List<[Person](Person)> / 人员列表 ）
+
+Example / 示例：
+
+```js
+var application; //已初始化
+var term = '2012019050';
+var people = application.searchForPerson(term); // 2012级通信5班的全体人员
+```
+
 
 ### reset / 重置
 
