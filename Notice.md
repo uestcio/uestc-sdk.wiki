@@ -114,6 +114,8 @@ Signature / 字段签名：
 public List<Attachment> attachments;
 ```
 
+* [Attachment](Attachment)
+
 ## Static Methods / 静态方法
 
 Notice 类型的所有公开静态方法。
