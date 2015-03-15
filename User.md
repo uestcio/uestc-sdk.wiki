@@ -11,9 +11,27 @@ var application; //已初始化
 var user = application.login();
 ```
 
-## Methods / 方法组
+## Static Fields / 静态字段
 
-User 类型的所有公开方法。
+User 类型的所有公开静态字段。
+
+无。
+
+## Instance Fields / 实例字段
+
+User 类型的所有公开实例字段。
+
+无。
+
+## Static Methods / 静态方法
+
+User 类型的所有公开静态方法。
+
+无。
+
+## Instance Methods / 实例方法
+
+User 类型的所有公开实例方法。
 
 
 ### getCourses / 获取课程列表
