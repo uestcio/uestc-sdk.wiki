@@ -34,7 +34,7 @@ Notice 类型的所有公开静态字段。
 Signature / 字段签名： 
 
 ```csharp
-public Enum types;
+public static Enum types;
 ```
 
 * `educationAdministration` 为 __教学管理公告__
