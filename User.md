@@ -55,6 +55,26 @@ var user; //已初始化
 var courses = user.getCourses(4, 1); // 获取第四学年第一学期的课程列表
 ```
 
+### getECardConsumption / 获取一卡通消费列表
+
+获取该用户的一卡通消费列表。
+
+Signature / 函数签名： 
+
+```csharp
+public List<Consumption> getECardConsumption(int limit);
+```
+
+* `limit` 为 __消费的数量__ （ int / 整型 ）
+* `返回值` 为 __小于或等于指定数量的消费列表__ （ List<[Consumption](Consumption)> / 消费列表 ）
+
+Example / 示例：
+
+```js
+var user; //已初始化
+var consumptions = user.getECardConsumption(20); // 获取最近的 20 次一卡通消费
+```
+
 ### getName / 获取姓名
 
 获取该用户的姓名信息。
@@ -112,4 +132,27 @@ Example / 示例：
 ```js
 var user; //已初始化
 user.reset();
+```
+
+### subscribe / 订阅事件通知
+
+订阅该用户的指定事件通知。
+
+Signature / 函数签名： 
+
+```csharp
+public Subscription<typeof(type)> subscribe(Enum<Event.userTypes> type, Function<ErrorType error, Unknown data> callback);
+```
+
+* `type` 为 __订阅的通知类型__ （ Enum<Event.userTypes> / 用户订阅类型枚举 ）
+* `callback` 为 __订阅的回调函数__ （ Function<[ErrorType](ErrorType) error, Unknown data> / 参数为错误类型和不确定类型的函数 ），`data` 的类型依 `type` 确定。
+* `返回值` 为 __指定类型的订阅__ （ [Subscription](Subscription)<typeof(type)> / 与 type 的类型相关的订阅类型 ）
+
+Example / 示例：
+
+```js
+var user; //已初始化
+user.subscribe(Event.userTypes.eCardConsumption, function (error, consumption) {
+  console.log('饭卡于' + consumption.time + '在' + consumption.place + '消费了' + consumption.cost + '元');
+});
 ```
