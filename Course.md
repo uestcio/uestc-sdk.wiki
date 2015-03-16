@@ -7,8 +7,8 @@
 可由 [Application](Application) 对象的 `searchForCourse` 方法产生其列表。
 
 ```js
-var application; //已初始化
-application.getLatestNotices(1)
+var application, options; //已初始化
+application.searchForCourse(options)
   .then(function(courses) {
     // Todo
 });
