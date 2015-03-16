@@ -43,8 +43,8 @@ public Promise<List<Notice>> getLatestNotices(int limit, Enum<Notice.types> type
 ```
 
 * `limit` 为 __公告数量__ （ int / 整型 ），按公告发布时间由后向前计数。
-* `type` 为 __公告类型__ （ Enum<[Notice](Notice).types> / 公告类型枚举 ）
-* `返回值` 为 __返回公告列表的许诺__ （ [Promise](https://www.promisejs.org/)<List<[Notice](Notice)>> / 公告列表许诺 ）
+* `type` 为 __公告类型__ （ Enum\<[Notice](Notice).types\> / 公告类型枚举 ）
+* `返回值` 为 __返回公告列表的许诺__ （ [Promise](https://www.promisejs.org/)\<List\<[Notice](Notice)\>\> / 公告列表许诺 ）
 
 Example / 示例：
 
@@ -90,7 +90,7 @@ public Promise<List<Person>> searchForCourse(object options);
 ```
 
 * `options` 为 __课程条件__ （ object / 对象 ）
-* `返回值` 为 __含有该信息的课程列表的许诺__ （ [Promise](https://www.promisejs.org/)<List<[Person](Person)>> / 人员列表许诺 ）
+* `返回值` 为 __含有该信息的课程列表的许诺__ （ [Promise](https://www.promisejs.org/)\<List\<[Person](Person)\>\> / 人员列表许诺 ）
 
 options 的可能内容如下（ keys ）：
 
@@ -98,7 +98,7 @@ options 的可能内容如下（ keys ）：
 * `department` : 开课院系名称 （ string / 字符串 ）
 * `instructor` : 教师姓名 （ string / 字符串 ）
 * `grade` : 上课年级 （ string / 字符串 ），为入学年份如 2012 。
-* `type` : 课程类别 （ Enum<[Course](Course).types> / 课程类型枚举 ）
+* `type` : 课程类别 （ Enum\<[Course](Course).types\> / 课程类型枚举 ）
 
 Example / 示例：
 
@@ -127,7 +127,7 @@ public Promise<List<Person>> searchForPerson(string term, int limit=10);
 
 * `term` 为 __人员信息__ （ string / 字符串 ），可以为全部或部分学号、全部或部分姓名、学院 / 部分名称等。
 * `limit` 为 __人数上限__ （ int / 整型 ），默认查询 10 人。
-* `返回值` 为 __含有该信息的人员列表的许诺__ （ [Promise](https://www.promisejs.org/)<List<[Person](Person)>> / 人员列表许诺 ）
+* `返回值` 为 __含有该信息的人员列表的许诺__ （ [Promise](https://www.promisejs.org/)\<List\<[Person](Person)\>\> / 人员列表许诺 ）
 
 Example / 示例：
 
@@ -170,8 +170,8 @@ Signature / 函数签名：
 public Promise<Unknown> on(Enum<Event.appTypes> type);
 ```
 
-* `type` 为 __订阅的通知类型__ （ Enum<[Event](Event).appTypes> / 用户订阅类型枚举 ）
-* `返回值` 为 __订阅类型对应返回内容的许诺__ （ [Promise](https://www.promisejs.org/)<Unknown> / 与 type 的类型相关类型的许诺 ）
+* `type` 为 __订阅的通知类型__ （ Enum\<[Event](Event).appTypes\> / 用户订阅类型枚举 ）
+* `返回值` 为 __订阅类型对应返回内容的许诺__ （ [Promise](https://www.promisejs.org/)\<Unknown\> / 与 type 的类型相关类型的许诺 ）
 
 Example / 示例：
 
