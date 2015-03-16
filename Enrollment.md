@@ -11,6 +11,16 @@ var course; //已初始化
 var enrollment = course.enrollment;
 ```
 
+可由 [User](User) 对象的 `on` 方法回调时产生。
+
+```js
+var user; //已初始化
+user.on(Event.userTypes.courseScoreYield)
+  .then(function(enrollment) {
+    // Todo
+});
+```
+
 ## Static Fields / 静态字段
 
 Enrollment 类型的所有公开静态字段。
