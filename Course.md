@@ -45,8 +45,8 @@ public static Enum types;
 * `practicalEducation` 为 __实践性教学__
 * `majorDisciplinary` 为 __专业核心课__
 * `majorElective` 为 __专业选修课__
-* `InnovationCredit` 为 __创新学分__
-* `QualityElective` 为 __素质教育选修课__
+* `innovationCredit` 为 __创新学分__
+* `qualityElective` 为 __素质教育选修课__
 
 Example / 示例：
 
