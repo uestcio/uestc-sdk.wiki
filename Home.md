@@ -18,7 +18,8 @@ $ npm test
 ## Getting Start / 开始使用
 
 ```js
-var app = require('uestc')();
+var sdk = require('uestc');
+var app = sdk();
 ```
 
 返回的 app 变量为 [Application](Application) 类的实例。
