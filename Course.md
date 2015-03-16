@@ -19,8 +19,8 @@ application.getLatestNotices(1)
 ```js
 var user; //已初始化
 user.getCourses(2013, 1)
-  .then(function (theNotice) {
-    notice = theNotice;
+  .then(function (courses) {
+    // Todo
 });
 ```
 
