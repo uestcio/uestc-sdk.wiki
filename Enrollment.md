@@ -4,15 +4,11 @@
 
 ## Instantiation / 实例化
 
-可由 [User](User) 对象的 `getCourses` 方法回调时产生含有其的课程列表。
+可由 [Course](Course) 对象的 `enrollment` 字段产生。
 
 ```js
-var user; //已初始化
-user.getCourses(2013, 1)
-  .then(function (courses) {
-    var enrollment = courses[0].enrollment;
-    // Todo
-});
+var course; //已初始化
+var enrollment = course.enrollment;
 ```
 
 ## Static Fields / 静态字段
