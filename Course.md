@@ -1,6 +1,6 @@
-# Course Class / 公告类型
+# Course Class / 课程类型
 
-  SDK 系统的内建类型，用来表示 __公告__ 及其相关功能。
+  SDK 系统的内建类型，用来表示 __课程__ 及其相关功能。
 
 ## Instantiation / 实例化
 
