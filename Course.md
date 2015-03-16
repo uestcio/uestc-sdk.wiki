@@ -131,7 +131,7 @@ public Enum<Course.types> type;
 
 ### durations / 课程时段
 
-课程的上课时间段列表。
+课程的上课时间段列表。（可能为 Null）
 
 Signature / 字段签名： 
 
@@ -143,7 +143,7 @@ public List<Duration> durations;
 
 ### enrollment / 课程记录
 
-课程的学生实际完成情况。
+课程的学生实际完成情况。（可能为 Null）
 
 Signature / 字段签名： 
 
@@ -152,6 +152,18 @@ public Enrollment enrollment;
 ```
 
 * [Enrollment](Enrollment)
+
+### exam / 考试
+
+课程的考试安排信息。（可能为 Null）
+
+Signature / 字段签名： 
+
+```csharp
+public Exam exam;
+```
+
+* [Exam](Exam)
 
 ## Static Methods / 静态方法
 
