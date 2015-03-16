@@ -12,13 +12,14 @@ var notices = application.getLatestNotices(1);
 var notice = notices[0];
 ```
 
-可由 `Application` 对象的 `subscribe` 方法回调时产生。
+可由 `Application` 对象的 `on` 方法回调时产生。
 
 ```js
 var application; //已初始化
 var notice;
-application.subscribe(Event.appTypes.noticeAnnouncement, function (error, theNotice) {
-  notice = theNotice;
+application.on(Event.appTypes.noticeAnnouncement)
+  .then(function (theNotice) {
+    notice = theNotice;
 });
 ```
 
@@ -111,7 +112,7 @@ public string summary;
 Signature / 字段签名： 
 
 ```csharp
-public List<Attachment> attachments;
+public List\<Attachment\> attachments;
 ```
 
 * [Attachment](Attachment)
