@@ -115,7 +115,7 @@ public string summary;
 Signature / 字段签名： 
 
 ```csharp
-public List\<Attachment\> attachments;
+public List<Attachment> attachments;
 ```
 
 * [Attachment](Attachment)
