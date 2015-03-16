@@ -150,8 +150,8 @@ Signature / 函数签名：
 public Promise<Unknown> on(Enum<Event.userTypes> type);
 ```
 
-* `type` 为 __订阅的通知类型__ （ Enum\<Event.userTypes\> / 用户订阅类型枚举 ）
-* `返回值` 为 __订阅类型对应返回值的许诺__ （ Promise\<Unknown\> / 与 type 的类型相关的订阅返回值许诺 ）
+* `type` 为 __订阅的通知类型__ （ Enum\<[Event](Event).userTypes\> / 用户订阅类型枚举 ）
+* `返回值` 为 __订阅类型对应返回值的许诺__ （ [Promise](https://www.promisejs.org/)\<Unknown\> / 与 type 的类型相关的订阅返回值许诺 ）
 
 Example / 示例：
 
