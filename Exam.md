@@ -59,7 +59,7 @@ public User user;
 
 ### fromTime / 开始时间
 
-课程时段的开始周。
+考试的开始时间。
 
 Signature / 字段签名： 
 
@@ -69,7 +69,7 @@ public DateTime fromTime;
 
 ### toTime / 结束时间
 
-课程时段的结束周。
+考试的结束时间。
 
 Signature / 字段签名： 
 
