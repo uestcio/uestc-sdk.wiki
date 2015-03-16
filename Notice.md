@@ -8,8 +8,11 @@
 
 ```js
 var application; //已初始化
-var notices = application.getLatestNotices(1);
-var notice = notices[0];
+var notice;
+application.getLatestNotices(1)
+  .then(function(notices) {
+    notice = notices[0];
+});
 ```
 
 可由 [Application](Application) 对象的 `on` 方法回调时产生。
