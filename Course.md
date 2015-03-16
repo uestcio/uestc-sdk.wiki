@@ -129,6 +129,18 @@ Signature / 字段签名：
 public Enum<Course.types> type;
 ```
 
+### timespans / 课程时间
+
+课程的上课时间段列表。
+
+Signature / 字段签名： 
+
+```csharp
+public List<Timespan> timespans;
+```
+
+* [Timespan](Timespan)
+
 ### enrollment / 课程记录
 
 课程的学生实际完成情况。
