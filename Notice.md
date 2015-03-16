@@ -4,7 +4,7 @@
 
 ## Instantiation / 实例化
 
-可由 `Application` 对象的 `getLatestNotices` 方法产生其列表。
+可由 [Application](Application) 对象的 `getLatestNotices` 方法产生其列表。
 
 ```js
 var application; //已初始化
@@ -12,7 +12,7 @@ var notices = application.getLatestNotices(1);
 var notice = notices[0];
 ```
 
-可由 `Application` 对象的 `on` 方法回调时产生。
+可由 [Application](Application) 对象的 `on` 方法回调时产生。
 
 ```js
 var application; //已初始化
