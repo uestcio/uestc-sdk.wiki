@@ -39,11 +39,11 @@ Application 类型的所有公开实例方法。
 Signature / 函数签名： 
 
 ```csharp
-public Promise<List<Notice>> getLatestNotices(int limit, Enum<Notice.types> type=0);
+public Promise<List<Notice>> getLatestNotices(int limit, Enum<Notice.types> type=Notice.types.all);
 ```
 
 * `limit` 为 __公告数量__ （ int / 整型 ），按公告发布时间由后向前计数。
-* `type` 为 __公告类型__ （ Enum\<[Notice](Notice).types\> / 公告类型枚举 ）
+* `type` 为 __公告类型__ （ Enum\<[Notice](Notice).types\> / 公告类型枚举 ），默认为所有类型。
 * `返回值` 为 __返回公告列表的许诺__ （ [Promise](https://www.promisejs.org/)\<List\<[Notice](Notice)\>\> / 公告列表许诺 ）
 
 Example / 示例：
