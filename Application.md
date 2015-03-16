@@ -39,28 +39,31 @@ Application 类型的所有公开实例方法。
 Signature / 函数签名： 
 
 ```csharp
-public List<Notice> getLatestNotices(int limit, Enum<Notice.types> type=0);
+public Promise<List<Notice>> getLatestNotices(int limit, Enum<Notice.types> type=0);
 ```
 
 * `limit` 为 __公告数量__ （ int / 整型 ），按公告发布时间由后向前计数。
 * `type` 为 __公告类型__ （ Enum<[Notice](Notice).types> / 公告类型枚举 ）
-* `返回值` 为 __小于或等于指定数量的公告列表__ （ List<[Notice](Notice)> / 公告列表 ）
+* `返回值` 为 __返回公告列表的许诺__ （ [Promise](https://www.promisejs.org/)<List<[Notice](Notice)>> / 公告列表许诺 ）
 
 Example / 示例：
 
 ```js
 var application; //已初始化
-var people = application.getLatestNotices(10, Notice.types.educationAdministartion);
+application.getLatestNotices(10, Notice.types.educationAdministartion)
+  .then(function(notices) {
+    console.log('公告标题：' + notice.title);
+});
 ```
 
-### login / 登陆
+### identify / 登陆
 
 获得学号和密码对应的用户。（会自动尝试登陆）
 
 Signature / 函数签名： 
 
 ```csharp
-public User login(string username, string password);
+public User identify(string username, string password);
 ```
 
 * `username` 为 __用户学号__ （ string / 字符串 ）
@@ -73,7 +76,7 @@ Example / 示例：
 var application; //已初始化
 var username = '2012019050031';
 var password = '123456';
-var user = application.login(username, password);
+var user = application.identify(username, password);
 ```
 
 ### searchForCourse / 查找课程
@@ -83,11 +86,11 @@ var user = application.login(username, password);
 Signature / 函数签名： 
 
 ```csharp
-public List<Person> searchForPerson(object options);
+public Promise<List<Person>> searchForCourse(object options);
 ```
 
 * `options` 为 __课程条件__ （ object / 对象 ）
-* `返回值` 为 __含有该信息的人员列表__ （ List<[Person](Person)> / 人员列表 ）
+* `返回值` 为 __含有该信息的课程列表的许诺__ （ [Promise](https://www.promisejs.org/)<List<[Person](Person)>> / 人员列表许诺 ）
 
 options 的可能内容如下（ keys ）：
 
@@ -102,10 +105,13 @@ Example / 示例：
 ```js
 var application; //已初始化
 var options = {
-  name: '微积分',
-  instructor: '傅英定'
+  instructor: '傅英定',
+  grade: 2014
 };
-var courses = application.searchForCourse(options); // 傅英定教授开设的微积分课程列表
+application.searchForCourse(options)
+  .then(function(courses) {
+    console.log('傅英定总共在 2014 级教' + courses.length + '门课');
+});
 ```
 
 
@@ -116,18 +122,22 @@ var courses = application.searchForCourse(options); // 傅英定教授开设的�
 Signature / 函数签名： 
 
 ```csharp
-public List<Person> searchForPerson(string term);
+public Promise<List<Person>> searchForPerson(string term, int limit=10);
 ```
 
 * `term` 为 __人员信息__ （ string / 字符串 ），可以为全部或部分学号、全部或部分姓名、学院 / 部分名称等。
-* `返回值` 为 __含有该信息的人员列表__ （ List<[Person](Person)> / 人员列表 ）
+* `limit` 为 __人数上限__ （ int / 整型 ），默认查询 10 人。
+* `返回值` 为 __含有该信息的人员列表的许诺__ （ [Promise](https://www.promisejs.org/)<List<[Person](Person)>> / 人员列表许诺 ）
 
 Example / 示例：
 
 ```js
 var application; //已初始化
 var term = '2012019050';
-var people = application.searchForPerson(term); // 2012级通信5班的全体人员
+application.searchForPerson(term)
+  .then(function(people) {
+    console.log('2012级通信5班共有' + people.length + '人');
+}); 
 ```
 
 
@@ -150,25 +160,24 @@ var application; //已初始化
 application.reset();
 ```
 
-### subscribe / 订阅事件通知
+### on / 订阅事件通知
 
 订阅该应用程序的指定事件通知。
 
 Signature / 函数签名： 
 
 ```csharp
-public Subscription<typeof(type)> subscribe(Enum<Event.appTypes> type, Function<ErrorType error, Unknown data> callback);
+public Promise<Unknown> on(Enum<Event.appTypes> type);
 ```
 
-* `type` 为 __订阅的通知类型__ （ Enum<Event.appTypes> / 用户订阅类型枚举 ）
-* `callback` 为 __订阅的回调函数__ （ Function<[ErrorType](ErrorType) error, Unknown data> / 参数为错误类型和不确定类型的函数 ），`data` 的类型依 `type` 确定。
-* `返回值` 为 __指定类型的订阅__ （ [Subscription](Subscription)<typeof(type)> / 与 type 的类型相关的订阅类型 ）
+* `type` 为 __订阅的通知类型__ （ Enum<[Event](Event).appTypes> / 用户订阅类型枚举 ）
+* `返回值` 为 __订阅类型对应返回内容的许诺__ （ [Promise](https://www.promisejs.org/)<Unknown> / 与 type 的类型相关类型的许诺 ）
 
 Example / 示例：
 
 ```js
 var application; //已初始化
-application.subscribe(Event.appTypes.noticeAnnouncement, function (error, notice) {
-  console.log('教务处发布了一篇名为' + notice.title + '的新公告');
+application.on(Event.appTypes.noticeAnnouncement).then(function (notice) {
+  console.log('教务处发布了一篇名为《' + notice.title + '》的新公告');
 });
 ```
