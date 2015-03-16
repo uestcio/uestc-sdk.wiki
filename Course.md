@@ -1,0 +1,154 @@
+# Course Class / 公告类型
+
+  SDK 系统的内建类型，用来表示 __公告__ 及其相关功能。
+
+## Instantiation / 实例化
+
+可由 [Application](Application) 对象的 `searchForCourse` 方法产生其列表。
+
+```js
+var application; //已初始化
+application.getLatestNotices(1)
+  .then(function(courses) {
+    // Todo
+});
+```
+
+可由 [User](User) 对象的 `getCourses` 方法回调时产生其列表。
+
+```js
+var user; //已初始化
+user.getCourses(2013, 1)
+  .then(function (theNotice) {
+    notice = theNotice;
+});
+```
+
+## Static Fields / 静态字段
+
+Course 类型的所有公开静态字段。
+
+
+### types / 类型枚举
+
+公告的所属类型。
+
+Signature / 字段签名： 
+
+```csharp
+public static Enum types;
+```
+
+* `publicDisciplinary` 为 __公共基础课__
+* `basicDisciplinary` 为 __学科基础课__
+* `basicDisciplinaryElective` 为 __学科基础课（选修）__
+* `practicalEducation` 为 __实践性教学__
+* `majorDisciplinary` 为 __专业核心课__
+* `majorElective` 为 __专业选修课__
+* `InnovationCredit` 为 __创新学分__
+* `QualityElective` 为 __素质教育选修课__
+
+Example / 示例：
+
+```js
+var type = Course.types.basicDisciplinaryElective;
+```
+
+
+## Instance Fields / 实例字段
+
+Course 类型的所有公开实例字段。
+
+### title / 课程名称
+
+课程的标题。
+
+Signature / 字段签名： 
+
+```csharp
+public string title;
+```
+
+### code / 课程代码
+
+课程的代码。
+
+Signature / 字段签名： 
+
+```csharp
+public string code;
+```
+
+### id / 课程序号
+
+课程的序号。
+
+Signature / 字段签名： 
+
+```csharp
+public string id;
+```
+
+### credit / 课程学分
+
+课程的学分数。
+
+Signature / 字段签名： 
+
+```csharp
+public int credit;
+```
+
+### hours / 课程学时
+
+课程的学时数。
+
+Signature / 字段签名： 
+
+```csharp
+public int hours;
+```
+
+### semester / 开课学期
+
+课程的开课学期。
+
+Signature / 字段签名： 
+
+```csharp
+public int semester;
+```
+
+### type / 课程类型
+
+课程的所属类型。
+
+Signature / 字段签名： 
+
+```csharp
+public Enum<Course.types> type;
+```
+
+### enrollment / 课程记录
+
+课程的学生实际完成情况。
+
+Signature / 字段签名： 
+
+```csharp
+public Enrollment enrollment;
+```
+
+* [Enrollment](Enrollment)
+
+## Static Methods / 静态方法
+
+Course 类型的所有公开静态方法。
+
+无。
+
+## Instance Methods / 实例方法
+
+Course 类型的所有公开实例方法。
+
+无。
