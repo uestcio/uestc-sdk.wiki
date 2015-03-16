@@ -4,7 +4,7 @@
 
 ## Instantiation / 实例化
 
-可由 `Notice` 对象的 `attachments` 字段产生其列表。
+可由 [Notice](Notice) 对象的 `attachments` 字段产生其列表。
 
 ```js
 var notice; //已初始化
