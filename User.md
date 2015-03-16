@@ -1,14 +1,14 @@
 # User Class / 用户类型
 
-  SDK 系统的内建类型，用来表示单独的 __用户__ 及其相关功能。
+  SDK 系统的内建类型，用来表示 __用户__ 及其相关功能。
 
 ## Instantiation / 实例化
 
-可由 `Application` 类的 `login` 方法产生。
+可由 [Application](Application) 类的 `identify` 方法产生。
 
 ```js
 var application; //已初始化
-var user = application.login();
+var user = application.identify('2012019050031', '123456');
 ```
 
 ## Static Fields / 静态字段
@@ -41,18 +41,21 @@ User 类型的所有公开实例方法。
 Signature / 函数签名： 
 
 ```csharp
-public List<Course> getCourses(int grade=0, int semester=0);
+public Promise<List<Course>> getCourses(int grade=0, int semester=0);
 ```
 
 * `grade` 为 __课程所在学年__ （ int / 整型 ），默认为 0（所有学年）。 
 * `int` 为 __课程所在学期__ （ int / 整型 ），默认为 0（所有学期）。
-* `返回值` 为 __该用户的课程列表__ （ List<[Course](Course)> / 课程列表 ）
+* `返回值` 为 __该用户的课程列表__ （ [Promise](https://www.promisejs.org/)\<List\<[Course](Course)\>\> / 课程列表许诺 ）
 
 Example / 示例：
 
 ```js
 var user; //已初始化
-var courses = user.getCourses(4, 1); // 获取第四学年第一学期的课程列表
+user.getCourses(2012, 1)
+  .then(function(courses) {
+    // Todo
+}); // 获取 2012 年第一学期的课程列表
 ```
 
 ### getECardConsumption / 获取一卡通消费列表
@@ -62,17 +65,20 @@ var courses = user.getCourses(4, 1); // 获取第四学年第一学期的课程�
 Signature / 函数签名： 
 
 ```csharp
-public List<Consumption> getECardConsumption(int limit);
+public Promise<List<Consumption>> getECardConsumption(int limit);
 ```
 
 * `limit` 为 __消费的数量__ （ int / 整型 ）
-* `返回值` 为 __小于或等于指定数量的消费列表__ （ List<[Consumption](Consumption)> / 消费列表 ）
+* `返回值` 为 __指定数量的消费列表的许诺__ （ [Promise](https://www.promisejs.org/)\<List\<[Consumption](Consumption)\>\> / 消费列表许诺 ）
 
 Example / 示例：
 
 ```js
 var user; //已初始化
-var consumptions = user.getECardConsumption(20); // 获取最近的 20 次一卡通消费
+user.getECardConsumption(20)
+  .then(function(consumptions) {
+    // Todo
+}; // 获取最近的 20 次一卡通消费
 ```
 
 ### getName / 获取姓名
@@ -134,25 +140,25 @@ var user; //已初始化
 user.reset();
 ```
 
-### subscribe / 订阅事件通知
+### on / 订阅事件通知
 
 订阅该用户的指定事件通知。
 
 Signature / 函数签名： 
 
 ```csharp
-public Subscription<typeof(type)> subscribe(Enum<Event.userTypes> type, Function<ErrorType error, Unknown data> callback);
+public Promise<Unknown> on(Enum<Event.userTypes> type);
 ```
 
-* `type` 为 __订阅的通知类型__ （ Enum<Event.userTypes> / 用户订阅类型枚举 ）
-* `callback` 为 __订阅的回调函数__ （ Function<[ErrorType](ErrorType) error, Unknown data> / 参数为错误类型和不确定类型的函数 ），`data` 的类型依 `type` 确定。
-* `返回值` 为 __指定类型的订阅__ （ [Subscription](Subscription)<typeof(type)> / 与 type 的类型相关的订阅类型 ）
+* `type` 为 __订阅的通知类型__ （ Enum\<Event.userTypes\> / 用户订阅类型枚举 ）
+* `返回值` 为 __订阅类型对应返回值的许诺__ （ Promise\<Unknown\> / 与 type 的类型相关的订阅返回值许诺 ）
 
 Example / 示例：
 
 ```js
 var user; //已初始化
-user.subscribe(Event.userTypes.eCardConsumption, function (error, consumption) {
-  console.log('饭卡于' + consumption.time + '在' + consumption.place + '消费了' + consumption.cost + '元');
+user.on(Event.userTypes.eCardConsumption)
+  .then(function(consumption) {
+    console.log('饭卡于' + consumption.time + '在' + consumption.place + '消费了' + consumption.cost + '元');
 });
 ```
