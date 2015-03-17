@@ -45,7 +45,7 @@ public Promise<List<Course>> getCourses(int grade=0, int semester=0);
 ```
 
 * `grade` 为 __课程所在学年__ （ int / 整型 ），默认为 0（所有学年）。 
-* `int` 为 __课程所在学期__ （ int / 整型 ），默认为 0（所有学期）。
+* `semester` 为 __课程所在学期__ （ int / 整型 ），默认为 0（所有学期）。
 * `返回值` 为 __该用户的课程列表__ （ [Promise](https://www.promisejs.org/)\<List\<[Course](Course)\>\> / 课程列表许诺 ）
 
 Example / 示例：
