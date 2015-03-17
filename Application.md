@@ -58,7 +58,7 @@ application.getLatestNotices(10, Notice.types.educationAdministartion)
 
 ### identify / 登陆
 
-获得学号和密码对应的用户。（会自动尝试登陆）
+获得学号和密码对应的用户或其许诺。（自动尝试登陆 或 等待登陆结果）
 
 Signature / 函数签名： 
 
@@ -66,9 +66,15 @@ Signature / 函数签名：
 public User identify(string username, string password);
 ```
 
+```csharp
+public Promise<User> identify(string username, string password, bool wait=true);
+```
+
 * `username` 为 __用户学号__ （ string / 字符串 ）
 * `password` 为 __用户密码__ （ string / 字符串 ）
-* `返回值` 为 __该学号对应的用户__ （ [User](User) / 用户 ）
+* `wait` 为 __等待登陆结果__ （ bool / 布尔值 ）
+* `返回值1` 为 __该学号对应的用户__ （ [User](User) / 用户 ），当未传入 `wait` 或其为 `false` 时出现。
+* `返回值2` 为 __该学号对应的用户许诺__ （ [Promise](https://www.promisejs.org/)\<[User](User)\> / 用户许诺 ），当 `wait` 为 `true` 时出现。
 
 Example / 示例：
 
@@ -76,7 +82,12 @@ Example / 示例：
 var application; //已初始化
 var username = '2012019050031';
 var password = '123456';
-var user = application.identify(username, password);
+
+var user = application.identify(username, password); // The user is now login in the background
+// or
+application.identify(username, password, true).then(function (user) {
+    // The user is already logged in
+});
 ```
 
 ### searchForCourse / 查找课程
