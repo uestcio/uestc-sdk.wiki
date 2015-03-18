@@ -44,18 +44,18 @@ Application 类型的所有公开实例方法。
 Signature / 函数签名： 
 
 ```csharp
-public Promise<List<Notice>> getLatestNotices(int limit, Enum<Notice.types> type=Notice.types.all);
+public Promise<List<Notice>> getLatestNotices(int limit, string type='all');
 ```
 
 * `limit` 为 __公告数量__ （ int / 整型 ），按公告发布时间由后向前计数。
-* `type` 为 __公告类型__ （ Enum\<[Notice](Notice).types\> / 公告类型枚举 ），默认为所有类型。
+* `type` 为 __公告类型__ （ string / 公告类型字符串 ），默认为所有类型。
 * `返回值` 为 __返回公告列表的许诺__ （ [Promise](https://www.promisejs.org/)\<List\<[Notice](Notice)\>\> / 公告列表许诺 ）
 
 Example / 示例：
 
 ```js
 var application; //已初始化
-application.getLatestNotices(10, Notice.types.educationAdministartion)
+application.getLatestNotices(10, 'educationAdministartion')
   .then(function(notices) {
     console.log('公告标题：' + notice.title);
 });
@@ -115,8 +115,8 @@ options 的可能内容如下（ keys ）：
 * `name` : 课程全部或部分名称 （ string / 字符串 ）
 * `department` : 开课院系名称 （ string / 字符串 ）
 * `instructor` : 教师姓名 （ string / 字符串 ）
-* `grade` : 上课年级 （ string / 字符串 ），为入学年份如 2012 。
-* `type` : 课程类别 （ Enum\<[Course](Course).types\> / 课程类型枚举 ）
+* `grade` : 上课年级 （ int / 整型 ），为入学年份如 `2012` 或 年级如 `3` 。
+* `type` : 课程类别 （ string / 课程类型字符串 ）
 
 Example / 示例：
 
