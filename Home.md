@@ -1,18 +1,41 @@
 # UESTC Documentation / 官方文档
 
-  简洁、可靠且功能强大的 [UESTC](http://portal.uestc.edu.cn) 集成 API 工具。
+  简洁、可靠且功能强大的 [UESTC](http://portal.uestc.edu.cn) 集成 SDK 平台。
 
 ## Installation / 安装
+
+通过 Npm 安装：
 
 ```bash
 $ npm install uestc
 ```
 
+安装并将项目添加到依赖库中：
+
+```bash
+$ npm install uestc --save
+```
+
+安装并将项目添加到开发依赖库中：
+
+```bash
+$ npm install uestc --save-dev
+```
+
 ## Tests / 测试
+
+  单元测试：
 
 ```bash
 $ npm install
 $ npm test
+```
+
+  代码覆盖率测试：
+
+```bash
+$ npm install
+$ npm run test-ci
 ```
 
 ## Getting Start / 开始使用
