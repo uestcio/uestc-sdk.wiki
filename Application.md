@@ -7,6 +7,11 @@
 可由 `uestc` 模块作为函数调用后直接产生。
 
 ```js
+var sdk = require('uestc');
+var application = sdk();
+
+// or
+
 var application = require('uestc')();
 ```
 
@@ -84,20 +89,22 @@ var username = '2012019050031';
 var password = '123456';
 
 var user = application.identify(username, password); // The user is now login in the background
+
 // or
+
 application.identify(username, password, true).then(function (user) {
     // The user is already logged in
 });
 ```
 
-### searchForCourse / 查找课程
+### searchForCourses / 查找课程
 
 获得含有指定条件的课程列表。
 
 Signature / 函数签名： 
 
 ```csharp
-public Promise<List<Person>> searchForCourse(object options);
+public Promise<List<Person>> searchForCourses(object options);
 ```
 
 * `options` 为 __课程条件__ （ object / 对象 ）
@@ -119,21 +126,21 @@ var options = {
   instructor: '傅英定',
   grade: 2014
 };
-application.searchForCourse(options)
+application.searchForCourses(options)
   .then(function(courses) {
     console.log('傅英定总共在 2014 级教' + courses.length + '门课');
 });
 ```
 
 
-### searchForPerson / 查找人员
+### searchForPeople / 查找人员
 
 获得含有指定信息的人员列表。
 
 Signature / 函数签名： 
 
 ```csharp
-public Promise<List<Person>> searchForPerson(string term, int limit=10);
+public Promise<List<Person>> searchForPeople(string term, int limit=10);
 ```
 
 * `term` 为 __人员信息__ （ string / 字符串 ），可以为全部或部分学号、全部或部分姓名、学院 / 部分名称等。
@@ -145,7 +152,7 @@ Example / 示例：
 ```js
 var application; //已初始化
 var term = '2012019050';
-application.searchForPerson(term)
+application.searchForPeople(term)
   .then(function(people) {
     console.log('2012级通信5班共有' + people.length + '人');
 }); 
@@ -178,17 +185,17 @@ application.reset();
 Signature / 函数签名： 
 
 ```csharp
-public Promise<Unknown> on(Enum<Event.appTypes> type);
+public Promise<Unknown> on(string event);
 ```
 
-* `type` 为 __订阅的通知类型__ （ Enum\<[Event](Event).appTypes\> / 用户订阅类型枚举 ）
-* `返回值` 为 __订阅类型对应返回内容的许诺__ （ [Promise](https://www.promisejs.org/)\<Unknown\> / 与 type 的类型相关类型的许诺 ）
+* `event` 为 __订阅的通知类型__ （ string / 用户事件字符串 ）
+* `返回值` 为 __订阅类型对应返回内容的许诺__ （ [Promise](https://www.promisejs.org/)\<Unknown\> / 与 `event` 的类型相关类型的许诺 ）
 
 Example / 示例：
 
 ```js
 var application; //已初始化
-application.on(Event.appTypes.noticeAnnouncement).then(function (notice) {
+application.on('notice').then(function (notice) {
   console.log('教务处发布了一篇名为《' + notice.title + '》的新公告');
 });
 ```
