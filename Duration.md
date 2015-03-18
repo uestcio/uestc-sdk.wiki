@@ -55,6 +55,33 @@ Signature / 字段签名：
 public int toWeek;
 ```
 
+### parity / 单双周
+
+课程时段的单双周标记。
+
+Signature / 字段签名： 
+
+```csharp
+public int parity;
+```
+
+`1` 为 __单周__ 
+`2` 为 __双周__
+`4` 为 __全周__
+
+### parityString / 单双周字符串
+
+课程时段的单双周标记字符串。
+
+Signature / 字段签名： 
+
+```csharp
+public string parityString;
+```
+
+`0111111111111111110` 为 __1-17 全周__ 
+`0010101010101010100` 为 __2-16 双周__
+
 ### fromIndex / 开始节数
 
 课程时段的开始节数。
