@@ -1,4 +1,4 @@
-# Person Class / 课程类型
+# Person Class / 人员类型
 
   SDK 系统的内建类型，用来表示 __人员__ 及其相关功能。
 
