@@ -25,7 +25,7 @@ Signature / 字段签名：
 public static Enum events;
 ```
 
-* `score` 为 __新成绩发布__ ，对应订阅的返回类型为 （ [Enrollment](Enrollment) / 课程记录 ）
+* `score` 为 __新成绩发布__ ，对应订阅的返回类型为 （ [Score](Score) / 课程记录 ）
 * `exam` 为 __新考试信息发布__ ，对应订阅的返回类型为 （ [Exam](Exam) / 考试 ）
 * `consumption` 为 __新一卡通消费__ ，对应订阅的返回类型为 （ [Consumption](Consumption) / 消费 ）
 
