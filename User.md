@@ -15,8 +15,25 @@ var user = application.identify('2012019050031', '123456');
 
 User 类型的所有公开静态字段。
 
-无。
+### events / 类型枚举
 
+事件的用户可选类型。
+
+Signature / 字段签名： 
+
+```csharp
+public static Enum events;
+```
+
+* `score` 为 __新成绩发布__ ，对应订阅的返回类型为 （ [Enrollment](Enrollment) / 课程记录 ）
+* `exam` 为 __新考试信息发布__ ，对应订阅的返回类型为 （ [Exam](Exam) / 考试 ）
+* `consumption` 为 __新一卡通消费__ ，对应订阅的返回类型为 （ [Consumption](Consumption) / 消费 ）
+
+Example / 示例：
+
+```js
+var type = Course.events.consumption;
+```
 ## Instance Fields / 实例字段
 
 User 类型的所有公开实例字段。
@@ -147,17 +164,28 @@ user.reset();
 Signature / 函数签名： 
 
 ```csharp
-public Promise<Unknown> on(Enum<Event.userTypes> type);
+public Promise<Unknown> on(string event);
+
+// or
+
+public Promise<Unknown> on(Enum<User.events> event);
 ```
 
-* `type` 为 __订阅的通知类型__ （ Enum\<[Event](Event).userTypes\> / 用户订阅类型枚举 ）
+* `event` 为 __订阅的通知类型__ （ string / 字符串 | Enum\<User.events\> / 用户事件枚举 ）
 * `返回值` 为 __订阅类型对应返回值的许诺__ （ [Promise](https://www.promisejs.org/)\<Unknown\> / 与 type 的类型相关的订阅返回值许诺 ）
 
 Example / 示例：
 
 ```js
 var user; //已初始化
-user.on(Event.userTypes.eCardConsumption)
+user.on('consumption')
+  .then(function(consumption) {
+    console.log('饭卡于' + consumption.time + '在' + consumption.place + '消费了' + consumption.cost + '元');
+});
+
+// or
+
+user.on(User.events.consumption)
   .then(function(consumption) {
     console.log('饭卡于' + consumption.time + '在' + consumption.place + '消费了' + consumption.cost + '元');
 });
