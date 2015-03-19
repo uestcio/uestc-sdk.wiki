@@ -60,14 +60,14 @@ public void config(object options);
 * `options` 为 __参数对象__ （ object / 对象 ）
 * `返回值` 为 __空__ （ void / 空类型 ）
 
-`options` 内支持的 key 有：
+options 的可能内容如下（ keys ）：
 
-* `fast` 为 __高速模式开关__ ，默认为 `true` 。
-* `cache` 为 __缓存模式开关__ ，默认为 `true` 。
-* `storage` 为 __暂存模式开关__ ，默认为 `true` 。
-* `collect` 为 __匿名数据收集开关__ ，默认为 `true` 。
+* `fast` : 高速模式开关 （ bool / 布尔值 ），默认为 `true` 。
+* `cache` : 缓存模式开关 （ bool / 布尔值 ），默认为 `true` 。
+* `storage` : 暂存模式开关 （ bool / 布尔值 ），默认为 `true` 。
+* `collect` : 匿名数据收集开关 （ bool / 布尔值 ），默认为 `true` 。
 
-> 由于目前根本就没有实现上述功能，所以配置任何参数并不影响程序的实际运行结果。
+> 由于目前根本就没有实现配置功能，所以配置任何参数并不影响程序的实际运行结果。
 
 Example / 示例：
 
