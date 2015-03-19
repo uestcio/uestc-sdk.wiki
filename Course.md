@@ -141,17 +141,19 @@ public List<Duration> durations;
 
 * [Duration](Duration)
 
-### enrollment / 课程记录
+### score / 课程成绩
 
-课程的学生实际完成情况。（可能为 Null）
+课程的学生实际完成情况。
+
+_注：可能为 null，如为当前学期课程或通过 `Application.searchForCourses` 查询返回。_
 
 Signature / 字段签名： 
 
 ```csharp
-public Enrollment enrollment;
+public Score score;
 ```
 
-* [Enrollment](Enrollment)
+* [Score](score)
 
 ### exam / 考试
 
