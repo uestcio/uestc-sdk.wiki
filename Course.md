@@ -131,7 +131,7 @@ public Enum<Course.types> type;
 
 ### durations / 课程时段
 
-课程的上课时间段列表。（可能为 Null）
+课程的上课时间段列表。
 
 Signature / 字段签名： 
 
@@ -145,8 +145,6 @@ public List<Duration> durations;
 
 课程的学生实际完成情况。
 
-_注：可能为 null，如为当前学期课程或通过 `Application.searchForCourses` 查询返回。_
-
 Signature / 字段签名： 
 
 ```csharp
@@ -154,6 +152,8 @@ public Score score;
 ```
 
 * [Score](score)
+
+_注：可能为 null，如为当前学期课程或通过 `Application.searchForCourses` 查询返回。_
 
 ### exam / 考试
 
