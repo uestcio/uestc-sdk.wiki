@@ -4,16 +4,31 @@
 
 ## Instantiation / 实例化
 
-可由 `uestc` 模块作为函数调用后直接产生。
+可由 [uestc](Home) 模块的 `create` 方法产生。
 
 ```js
 var sdk = require('uestc');
-var application = sdk();
+var application = sdk.create();
 
 // or
 
-var application = require('uestc')();
+var application = require('uestc').create();
 ```
+
+_重要说明：每次使用 `require('uestc').create()` 产生的是不同的 `Application` 实例._
+
+可由 [uestc](Home) 模块的 `single` 方法产生。
+
+```js
+var sdk = require('uestc');
+var application = sdk.single();
+
+// or
+
+var application = require('uestc').single();
+```
+
+_重要说明，每次使用 `require('uestc').single()` 产生的是相同的 `Application` 实例._
 
 ## Static Fields / 静态字段
 
