@@ -115,9 +115,9 @@ Signature / 函数签名：
 
 ```csharp
 public User identify(string username, string password);
-```
 
-```csharp
+// or
+
 public Promise<User> identify(string username, string password, bool wait=true);
 ```
 
