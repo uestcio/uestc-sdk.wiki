@@ -21,20 +21,6 @@ Duration 类型的所有公开静态字段。
 
 Duration 类型的所有公开实例字段。
 
-
-### course / 课程
-
-课程时段所属的课程。
-
-Signature / 字段签名： 
-
-```csharp
-public Course course;
-```
-
-* [Course](Course)
-
-
 ### fromWeek / 开始周
 
 课程时段的开始周。
