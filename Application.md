@@ -19,7 +19,23 @@ var application = require('uestc')();
 
 Application 类型的所有公开静态字段。
 
-无。
+### appTypes / 类型枚举
+
+事件的应用程序可选类型。
+
+Signature / 字段签名： 
+
+```csharp
+public static Enum events;
+```
+
+* `notice` 为 __新通告发布__ ，订阅的返回类型为 （ [Notice](Notice) / 公告 ）
+
+Example / 示例：
+
+```js
+var type = Application.events.notice;
+```
 
 ## Instance Fields / 实例字段
 
@@ -31,7 +47,37 @@ Application 类型的所有公开实例字段。
 
 Application 类型的所有公开静态方法。
 
-无。
+### config / 配置
+
+配置程序的行为。
+
+Signature / 函数签名： 
+
+```csharp
+public void config(object options);
+```
+
+* `options` 为 __参数对象__ （ object / 对象 ）
+* `返回值` 为 __空__ （ void / 空类型 ）
+
+`options` 内支持的 key 有：
+
+* `fast` 为 __高速模式开关__ ，默认为 `true` 。
+* `cache` 为 __缓存模式开关__ ，默认为 `true` 。
+* `storage` 为 __暂存模式开关__ ，默认为 `true` 。
+* `collect` 为 __匿名数据收集开关__ ，默认为 `true` 。
+
+> 由于目前根本就没有实现上述功能，所以配置任何参数并不影响程序的实际运行结果。
+
+Example / 示例：
+
+```js
+var application; //已初始化
+application.getLatestNotices(10, 'educationAdministartion')
+  .then(function(notices) {
+    console.log('公告标题：' + notice.title);
+});
+```
 
 ## Instance Methods / 实例方法
 
@@ -186,16 +232,27 @@ Signature / 函数签名：
 
 ```csharp
 public Promise<Unknown> on(string event);
+
+// or
+
+public Promise<Unknown> on(Enum<Application.events> event);
 ```
 
-* `event` 为 __订阅的通知类型__ （ string / 用户事件字符串 ）
+* `event` 为 __订阅的通知类型__ （ string / 应用事件字符串 | Enum<Application.events> / 应用事件枚举 ）
 * `返回值` 为 __订阅类型对应返回内容的许诺__ （ [Promise](https://www.promisejs.org/)\<Unknown\> / 与 `event` 的类型相关类型的许诺 ）
 
 Example / 示例：
 
 ```js
 var application; //已初始化
+
 application.on('notice').then(function (notice) {
+  console.log('教务处发布了一篇名为《' + notice.title + '》的新公告');
+});
+
+// or
+
+application.on(Application.events.notice).then(function (notice) {
   console.log('教务处发布了一篇名为《' + notice.title + '》的新公告');
 });
 ```
