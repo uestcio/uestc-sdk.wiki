@@ -246,13 +246,13 @@ Example / 示例：
 ```js
 var application; //已初始化
 
-application.on('notice').then(function (notice) {
+application.on('notice', function (notice) {
   console.log('教务处发布了一篇名为《' + notice.title + '》的新公告');
 });
 
 // or
 
-application.on(Application.events.notice).then(function (notice) {
+application.on(Application.events.notice, function (notice) {
   console.log('教务处发布了一篇名为《' + notice.title + '》的新公告');
 });
 ```
