@@ -81,12 +81,22 @@ public string code;
 
 ### id / 课程序号
 
-课程的序号。
+课程的唯一标识号。
 
 Signature / 字段签名： 
 
 ```csharp
 public string id;
+```
+
+### instructor / 课程序号
+
+课程的教师姓名。
+
+Signature / 字段签名： 
+
+```csharp
+public string instructor;
 ```
 
 ### credit / 课程学分
