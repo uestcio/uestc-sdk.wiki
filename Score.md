@@ -31,18 +31,6 @@ Score 类型的所有公开静态字段。
 
 Score 类型的所有公开实例字段。
 
-### user / 用户
-
-课程成绩所属的用户。
-
-Score / 字段签名： 
-
-```csharp
-public User user;
-```
-
-* [User](User)
-
 ### course / 课程
 
 课程成绩所属的课程。
