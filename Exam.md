@@ -74,9 +74,9 @@ Signature / 字段签名：
 public DateTime to;
 ```
 
-### description / 教室
+### description / 描述
 
-考试考场所在教室。
+考试的完整时间描述。
 
 Signature / 字段签名： 
 
@@ -101,7 +101,17 @@ public string place;
 Signature / 字段签名： 
 
 ```csharp
-public int toIndex;
+public int seat;
+```
+
+### status / 考试情况
+
+考试的情况。
+
+Signature / 字段签名： 
+
+```csharp
+public string status;
 ```
 
 ## Static Methods / 静态方法
