@@ -228,6 +228,16 @@ Signature / 字段签名：
 public bool inSchool;
 ```
 
+### administrationClass / 行政班级
+
+学生的行政班级资料。
+
+Signature / 字段签名： 
+
+```csharp
+public string administrationClass;
+```
+
 ### campus / 所属校区
 
 学生的所属校区资料。
