@@ -4,11 +4,11 @@
 
 ## Instantiation / 实例化
 
-可由 [Course](Course) 对象的 `timespans` 字段产生。
+可由 [Course](Course) 对象的 `durations` 字段产生。
 
 ```js
 var course; //已初始化
-var timespan = course.timepans[0];
+var duration = course.durations[0];
 ```
 
 ## Static Fields / 静态字段
@@ -86,6 +86,16 @@ Signature / 字段签名：
 
 ```csharp
 public int toIndex;
+```
+
+### span / 节数
+
+课程时段的节数。
+
+Signature / 字段签名： 
+
+```csharp
+public int span;
 ```
 
 ### indexes / 节次
