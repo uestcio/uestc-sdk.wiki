@@ -116,8 +116,10 @@ public int hours;
 Signature / 字段签名： 
 
 ```csharp
-public int semester;
+public List<int> semester;
 ```
+
+`[2013, 2014, 2]` 表示 _2013-2014学年第二学期_ 。
 
 ### type / 课程类型
 
