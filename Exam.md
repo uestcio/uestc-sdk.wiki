@@ -54,24 +54,34 @@ Signature / 字段签名：
 public DateTime date;
 ```
 
-### fromTime / 开始时间
+### from / 开始时间
 
 考试的开始时间。
 
 Signature / 字段签名： 
 
 ```csharp
-public DateTime fromTime;
+public DateTime from;
 ```
 
-### toTime / 结束时间
+### to / 结束时间
 
 考试的结束时间。
 
 Signature / 字段签名： 
 
 ```csharp
-public DateTime toTime;
+public DateTime to;
+```
+
+### description / 教室
+
+考试考场所在教室。
+
+Signature / 字段签名： 
+
+```csharp
+public string description;
 ```
 
 ### place / 教室
