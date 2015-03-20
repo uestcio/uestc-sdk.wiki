@@ -44,18 +44,15 @@ public Course course;
 
 * [Course](Course)
 
-### user / 用户
+### date / 日期
 
-课程时段所属的用户。
+考试的日期。
 
 Signature / 字段签名： 
 
 ```csharp
-public User user;
+public DateTime date;
 ```
-
-* [User](User)
-
 
 ### fromTime / 开始时间
 
