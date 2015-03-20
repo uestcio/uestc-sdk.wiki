@@ -65,6 +65,16 @@ Signature / 字段签名：
 public string gender;
 ```
 
+### grade / 所在年级
+
+学生的所在年级资料。
+
+Signature / 字段签名： 
+
+```csharp
+public int grade;
+```
+
 ### length / 学制
 
 学生的学制资料。
