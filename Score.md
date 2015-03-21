@@ -4,28 +4,37 @@
 
 ## Instantiation / 实例化
 
-可由 [Course](Course) 对象的 `score` 字段产生。
+可由 [User](User) 对象的 `getScores` 方法产生。
 
 ```js
-var course; //已初始化
-var score = course.score;
+var user; //已初始化
+user.getScores(2012, 1, function(err, scores) {
+  !err && console.log(user.id + '在 2012-2013 学年第 1 学期共出了 ' + scores.lenth + ' 门成绩';
+  // -> 2012019050031 在 2012-2013 学年第 1 学期共出了 8 门成绩
+});
 ```
 
 可由 [User](User) 对象的 `on` 方法回调时产生。
 
 ```js
 var user; //已初始化
-user.on('score')
-  .then(function(score) {
-    // Todo
+user.on('score', function(err, score) {
+  !err && console.log('课程《' + score.course.title + '》的成绩出了，为 ' + score.final + ' 分');
+  // -> 课程《微积分I》的成绩出了，为 98 分
 });
 ```
 
-## Static Fields / 静态字段
+## Structure / 组成
 
-Score 类型的所有公开静态字段。
-
-无。
+```js
+{
+  overall: [float 54],
+  resit: [float 70],
+  final: [float 60],
+  gpa: [float 2],
+  course: [Course course]
+}
+```
 
 ## Instance Fields / 实例字段
 
@@ -39,6 +48,19 @@ Signature / 字段签名：
 
 ```csharp
 public Course course;
+// eg.
+//{
+//  id: 'E0100940.02',
+//  code: 'E0100940',
+//  instructor: '徐世中',
+//  campus: '清水河校区',
+//  credit: 4,
+//  type: '学科基础课',
+//  department: '通信与信息工程学院',
+//  semester: [2014, 2015, 2],
+//  exam: [Exam {date: [Date date], from: [Date date], to: [Date date], ...}],
+//  durations: [Array [Duration {weeks: '111111111111111110000000', day: 5, ...}, ...]]
+//}
 ```
 
 * [Course](Course)
@@ -51,8 +73,8 @@ public Course course;
 Signature / 字段签名： 
 
 ```csharp
-public float overall;
-```
+public float overall;  // eg. 90
+``` 
 
 ### resit / 补考成绩
 
@@ -61,7 +83,7 @@ public float overall;
 Signature / 字段签名： 
 
 ```csharp
-public float resit;
+public float resit;  // eg. 80
 ```
 
 ### final / 最终成绩
@@ -71,7 +93,7 @@ public float resit;
 Signature / 字段签名： 
 
 ```csharp
-public float final;
+public float final;  // eg. 70
 ```
 
 ### gpa / 绩点
@@ -81,18 +103,5 @@ public float final;
 Signature / 字段签名： 
 
 ```csharp
-public float gpa;
+public float gpa;  // eg. 3.5
 ```
-
-
-## Static Methods / 静态方法
-
-Score 类型的所有公开静态方法。
-
-无。
-
-## Instance Methods / 实例方法
-
-Score 类型的所有公开实例方法。
-
-无。
