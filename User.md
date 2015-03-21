@@ -11,45 +11,29 @@ var application; //已初始化
 var user = application.identify('2012019050031', '123456');
 ```
 
-## Static Fields / 静态字段
-
-User 类型的所有公开静态字段。
-
-### events / 类型枚举
-
-事件的用户可选类型。
-
-Signature / 字段签名： 
-
-```csharp
-public static Enum events;
-```
-
-* `score` 为 __新成绩发布__ ，对应订阅的返回类型为 （ [Score](Score) / 课程记录 ）
-* `exam` 为 __新考试信息发布__ ，对应订阅的返回类型为 （ [Exam](Exam) / 考试 ）
-* `consumption` 为 __新一卡通消费__ ，对应订阅的返回类型为 （ [Consumption](Consumption) / 消费 ）
-
 Example / 示例：
 
 ```js
 var type = Course.events.consumption;
 ```
-## Instance Fields / 实例字段
 
-User 类型的所有公开实例字段。
+## Structure / 组成
 
-无。
+```js
+{
+  id: [String '2012019050031'],
+  status: [String '登陆成功'],
+  getCourses: [Function function],
+  getExams: [Function function],
+  getDetail: [Function function],
+  getScores: [Function function],
+  on: [Function function],
+}
+```
 
-## Static Methods / 静态方法
-
-User 类型的所有公开静态方法。
-
-无。
-
-## Instance Methods / 实例方法
+## Methods / 方法组
 
 User 类型的所有公开实例方法。
-
 
 ### getCourses / 获取课程列表
 
@@ -58,23 +42,26 @@ User 类型的所有公开实例方法。
 Signature / 函数签名： 
 
 ```csharp
-public Promise<List<Course>> getCourses(int grade=0, int semester=0);
+public void getCourses(int grade, int semester, Function callback);
 ```
 
-* `grade` 为 __课程所在学年__ （ int / 整型 ），默认为 0（所有学年）。 
-* `semester` 为 __课程所在学期__ （ int / 整型 ），默认为 0（所有学期）。
-* `返回值` 为 __该用户的课程列表__ （ [Promise](https://www.promisejs.org/)\<List\<[Course](Course)\>\> / 课程列表许诺 ）
+* `grade` 为 __课程所在学年__ （ `int` / 整型 ），默认为 0（所有学年）。 
+* `semester` 为 __课程所在学期__ （ `int` / 整型 ），默认为 0（所有学期）。
+* `callback` 为 __获取课程后的回调函数__ （ `Function<Error err, `[`Course`](Course)`[] courses>` / 函数 ）
+* `返回值` 为 __空__ （ `void` / 空类型 ）
+
 
 Example / 示例：
 
 ```js
 var user; //已初始化
-user.getCourses(2012, 1)
-  .then(function(courses) {
-    // Todo
-}); // 获取 2012 年第一学期的课程列表
+user.getCourses(2012, 1, function(err, courses) {
+  !err && console.log(user.id + '在 2012-2013 学年第 1 学期共有 ' + courses.lenth + ' 门课';
+  // -> 2012019050031 在 2012-2013 学年第 1 学期共有 8 门课
+});
 ```
 
+<!--
 ### getECardConsumption / 获取一卡通消费列表
 
 获取该用户的一卡通消费列表。
@@ -97,6 +84,7 @@ user.getECardConsumption(20)
     // Todo
 }; // 获取最近的 20 次一卡通消费
 ```
+-->
 
 ### getName / 获取姓名
 
@@ -174,19 +162,18 @@ public Promise<Unknown> on(Enum<User.events> event);
 * `event` 为 __订阅的通知类型__ （ string / 字符串 | Enum\<User.events\> / 用户事件枚举 ）
 * `返回值` 为 __订阅类型对应返回值的许诺__ （ [Promise](https://www.promisejs.org/)\<Unknown\> / 与 type 的类型相关的订阅返回值许诺 ）
 
+可选的订阅类型有：
+
+* `score` 为 __新成绩发布__ ，对应订阅的返回类型为 （ [Score](Score) / 课程记录 ）
+* `exam` 为 __新考试信息发布__ ，对应订阅的返回类型为 （ [Exam](Exam) / 考试 ）
+
+<!-- * `consumption` 为 __新一卡通消费__ ，对应订阅的返回类型为 （ [Consumption](Consumption) / 消费 ）-->
+
 Example / 示例：
 
 ```js
 var user; //已初始化
-user.on('consumption')
-  .then(function(consumption) {
-    console.log('饭卡于' + consumption.time + '在' + consumption.place + '消费了' + consumption.cost + '元');
-});
-
-// or
-
-user.on(User.events.consumption)
-  .then(function(consumption) {
-    console.log('饭卡于' + consumption.time + '在' + consumption.place + '消费了' + consumption.cost + '元');
+user.on('score', function(err, score) {
+  !err && console.log('课程《' + score.course.title + '》的成绩出了，为 ' + score.final + ' 分');
 });
 ```
