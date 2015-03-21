@@ -8,9 +8,9 @@
 
 ```js
 var application, options; //已初始化
-application.searchForCourse(options)
-  .then(function(courses) {
-    // Todo
+application.searchForCourse(options, function(err, courses) {
+  !err && console.log('你要找的是不是 ' + courses[0].instructor + ' 老师的 ' + courses[0].title + ' 课程？');
+  // -> 你要找的是不是 徐世中 老师的 计算机通信网 课程？
 });
 ```
 
@@ -18,10 +18,29 @@ application.searchForCourse(options)
 
 ```js
 var user; //已初始化
-user.getCourses(2013, 1)
-  .then(function (courses) {
-    // Todo
+user.getCourses(2013, 1, function (err, courses) {
+  !err && console.log(user.id + ' 在 2013-2014 学年 1 学期有 ' + courses.length + '门课哟');
+  // -> 2012019050031 在 2013-2014 学年 1 学期有 8 门课哟
 });
+```
+
+## Structure / 组成
+
+```js
+{
+  id: [String 'E0100940.02'],
+  id: [String 'E0100940.02'],
+id: [String 'E0100940.02'],
+id: [String 'E0100940.02'],
+id: [String 'E0100940.02'],
+id: [String 'E0100940.02'],
+id: [String 'E0100940.02'],
+id: [String 'E0100940.02'],
+id: [String 'E0100940.02'],
+id: [String 'E0100940.02'],
+id: [String 'E0100940.02'],
+id: [String 'E0100940.02'],
+}
 ```
 
 ## Static Fields / 静态字段
