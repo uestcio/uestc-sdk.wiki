@@ -8,8 +8,8 @@
 
 ```js
 var user; //已初始化
-application.getConsumptions(10, function(err, consumptions) {
-    // Todo
+application.getConsumptions('20150226', '20150321', function(err, consumptions) {
+    !err && console.log('2 月 26 日至 3 月 21 日间共有 ' + consumptions.length + '比消费');
 });
 ```
 
@@ -18,7 +18,7 @@ application.getConsumptions(10, function(err, consumptions) {
 ```js
 var user; //已初始化
 user.on('consumption', function(err, consumption) {
-    console.log('饭卡于' + consumption.time + '在' + consumption.place + '消费了' + consumption.cost + '元');
+    !err && console.log('饭卡于' + consumption.time + '在' + consumption.place + '消费了' + consumption.cost + '元');
 });
 ```
 
