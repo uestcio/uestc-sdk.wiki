@@ -159,7 +159,7 @@ var user; //已初始化
 user.getECardConsumption(20)
   .then(function(consumptions) {
     // Todo
-}; // 获取最近的 20 次一卡通消费
+};
 ```
 -->
 
@@ -190,5 +190,6 @@ var user; //已初始化
 
 user.on('score', function(err, score) {
   !err && console.log('课程《' + score.course.title + '》的成绩出了，为 ' + score.final + ' 分');
+  // -> 课程《微积分I》的成绩出了，为 98 分
 });
 ```
