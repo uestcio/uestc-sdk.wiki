@@ -7,19 +7,42 @@
 可由 [User](User) 对象的 `getDetail` 方法产生。
 
 ```js
-var application, options; //已初始化
-user.getDetail()
-  .then(function(detail) {
-    // Todo
+var application; //已初始化
+user.getDetail(function(err, detail) {
+    !err && console.log('中文名 ' + detail.name + ' <-> ' + detail.englishName + ' 英文名');
+    // -> 中文名 高富帅 <-> Gao FuShuai 英文名
 });
 ```
 
+## Structure / 组成
 
-## Static Fields / 静态字段
+```js
+{
+  id: [String '2012019050031'],
+  name: [String '高富帅'],
+  englishName: [String 'Gao FuShuai'],
+  gender: [String '男'],
+  project: [String '本科'],
+  qualification: [String '本科'],
+  type: [String '普通本科生'],
+  college: [String '通信与信息工程学院'],
+  major: [String '网络工程'],
+  direction: [String ''],
+  administrationCollege: [String '通信与信息工程学院'],
+  studyType: [String '普通全日制'],
+  educationType: [String ''],
+  status: [String '在籍在校'],
+  administrationClass: [String '2012010201'],
+  campus: [String '清水河校区'],
+  grade: [int 2012],
+  length: [int 4],
+  fromDate: [Date <Sat Sep 01 2012 08:00:00 GMT+0800 (CST)>],
+  toDate: [Date <Fri Jul 01 2016 08:00:00 GMT+0800 (CST)>],
+  inEnrollment: [bool true],
+  inSchool: [bool false]
+}
+```
 
-StdDetail 类型的所有公开静态字段。
-
-无。
 
 ## Instance Fields / 实例字段
 
@@ -247,16 +270,3 @@ Signature / 字段签名：
 ```csharp
 public string campus;
 ```
-
-
-## Static Methods / 静态方法
-
-StdDetail 类型的所有公开静态方法。
-
-无。
-
-## Instance Methods / 实例方法
-
-StdDetail 类型的所有公开实例方法。
-
-无。
