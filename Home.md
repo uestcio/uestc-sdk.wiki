@@ -42,7 +42,8 @@ $ npm run test-ci
 
 ```js
 var sdk = require('uestc');
-var app = sdk();
+var app = sdk.single();
 ```
 
-返回的 app 变量为 [Application](Application) 类的实例。
+* sdk 变量为 [Sdk](Sdk) 静态类。
+* app 变量为 [Application](Application) 类的实例。
