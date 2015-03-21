@@ -2,6 +2,7 @@
 
   SDK 系统的内建类型，用来表示 __应用程序__ 及其相关功能。
 
+
 ## Instantiation / 实例化
 
 可由 [uestc](Home) 模块的 `create` 方法产生。
@@ -15,7 +16,9 @@ var application = sdk.create();
 var application = require('uestc').create();
 ```
 
-_重要说明：每次使用 `require('uestc').create()` 产生的是不同的 `Application` 实例._
+_重要说明：每次使用 `require('uestc').create()` 产生的是不同的 `Application` 实例。_
+
+__不推荐使用此方法。__
 
 可由 [uestc](Home) 模块的 `single` 方法产生。
 
@@ -28,73 +31,12 @@ var application = sdk.single();
 var application = require('uestc').single();
 ```
 
-_重要说明，每次使用 `require('uestc').single()` 产生的是相同的 `Application` 实例._
+_重要说明，每次使用 `require('uestc').single()` 产生的是相同的 `Application` 实例。_
 
-## Static Fields / 静态字段
+__推荐使用此方法。__
 
-Application 类型的所有公开静态字段。
 
-### appTypes / 类型枚举
-
-事件的应用程序可选类型。
-
-Signature / 字段签名： 
-
-```csharp
-public static Enum events;
-```
-
-* `notice` 为 __新通告发布__ ，订阅的返回类型为 （ [Notice](Notice) / 公告 ）
-
-Example / 示例：
-
-```js
-var type = Application.events.notice;
-```
-
-## Instance Fields / 实例字段
-
-Application 类型的所有公开实例字段。
-
-无。
-
-## Static Methods / 静态方法
-
-Application 类型的所有公开静态方法。
-
-### config / 配置
-
-配置程序的行为。
-
-Signature / 函数签名： 
-
-```csharp
-public void config(object options);
-```
-
-* `options` 为 __参数对象__ （ object / 对象 ）
-* `返回值` 为 __空__ （ void / 空类型 ）
-
-options 的可能内容如下（ keys ）：
-
-* `fast` : 高速模式开关 （ bool / 布尔值 ），默认为 `true` 。
-* `cache` : 缓存模式开关 （ bool / 布尔值 ），默认为 `true` 。
-* `storage` : 暂存模式开关 （ bool / 布尔值 ），默认为 `true` 。
-* `collect` : 匿名数据收集开关 （ bool / 布尔值 ），默认为 `true` 。
-
-> 由于目前根本就没有实现配置功能，所以配置任何参数并不影响程序的实际运行结果。
-
-Example / 示例：
-
-```js
-var application; //已初始化
-application.getLatestNotices(10, 'educationAdministartion')
-  .then(function(notices) {
-    console.log('公告标题：' + notice.title);
-});
-```
-
-## Instance Methods / 实例方法
+## Methods / 方法组
 
 Application 类型的所有公开实例方法。
 
@@ -253,8 +195,12 @@ public Promise<Unknown> on(string event);
 public Promise<Unknown> on(Enum<Application.events> event);
 ```
 
-* `event` 为 __订阅的通知类型__ （ string / 应用事件字符串 | Enum<Application.events> / 应用事件枚举 ）
+* `event` 为 __订阅的通知类型__ （ string / 应用事件字符串 ）
 * `返回值` 为 __订阅类型对应返回内容的许诺__ （ [Promise](https://www.promisejs.org/)\<Unknown\> / 与 `event` 的类型相关类型的许诺 ）
+
+可订阅的内容有：
+
+* `notice` 为 __新通告发布__ ，订阅的返回类型为 （ [Notice](Notice) / 公告 ）
 
 Example / 示例：
 
