@@ -172,6 +172,7 @@ Signature / 函数签名：
 
 ```csharp
 public void on(string event, Function callback);
+```
 
 * `event` 为 __订阅的通知类型__ （ `string` / 应用事件字符串 ）
 * `callback` 为 __回调函数__ （ `Function<Error err, Unknown res>` / 函数 ）
