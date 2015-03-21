@@ -2,43 +2,22 @@
 
   SDK 系统的内建类型，用来表示 __附件__ 及其相关功能。
 
-## Instantiation / 实例化
+## Existence / 宿处
 
-可由 [Notice](Notice) 对象的 `attachments` 字段产生其列表。
+出现在 [Notice](Notice) 对象的 `attachments` 字段中。
 
 ```js
 var notice; //已初始化
 var attachment = notice.attachments[0];
 ```
 
-## Static Fields / 静态字段
-
-Attachment 类型的所有公开静态字段。
-
-
-### types / 类型枚举
-
-公告的所属类型。
-
-Signature / 字段签名： 
-
-```csharp
-public static Enum types;
-```
-
-* `image` 为 __图片附件__
-* `word` 为 __文档附件__
-* `excel` 为 __表格附件__
-* `powerpoint` 为 __演示文稿附件__
-* `text` 为 __文本文件附件__
-* `other` 为 __其他附件__
-
-Example / 示例：
-
 ```js
-var type = Attachment.types.word;
+{
+  title: [String '2012-2013学年第1学期大面积考试安排表.xls'],
+  type: [String 'xls'],
+  url: [String 'http://www.jwc.uestc.edu.cn/path/to/it.xls']
+}
 ```
-
 
 ## Instance Fields / 实例字段
 
@@ -51,7 +30,7 @@ Attachment 类型的所有公开实例字段。
 Signature / 字段签名： 
 
 ```csharp
-public string title;
+public string title;  // eg. '2012-2013学年第1学期大面积考试安排表.xls'
 ```
 
 ### type / 附件类型
@@ -61,7 +40,7 @@ public string title;
 Signature / 字段签名： 
 
 ```csharp
-public Enum<Attachment.types> type;
+public string type;  // eg. 'xls'
 ```
 
 ### url / 链接地址
@@ -71,18 +50,5 @@ public Enum<Attachment.types> type;
 Signature / 字段签名： 
 
 ```csharp
-public int url;
+public int url;  // eg. 'http://www.jwc.uestc.edu.cn/path/to/it.xls'
 ```
-
-
-## Static Methods / 静态方法
-
-Attachment 类型的所有公开静态方法。
-
-无。
-
-## Instance Methods / 实例方法
-
-Attachment 类型的所有公开实例方法。
-
-无。
