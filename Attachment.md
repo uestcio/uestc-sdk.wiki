@@ -11,6 +11,8 @@ var notice; //已初始化
 var attachment = notice.attachments[0];
 ```
 
+## Structure / 组成
+
 ```js
 {
   title: [String '2012-2013学年第1学期大面积考试安排表.xls'],
