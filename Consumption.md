@@ -4,12 +4,11 @@
 
 ## Instantiation / 实例化
 
-可由 [User](User) 对象的 `getECardConsumptions` 方法产生其列表。
+可由 [User](User) 对象的 `getConsumptions` 方法产生其列表。
 
 ```js
 var user; //已初始化
-application.getECardConsumptions(10)
-  .then(function(consumptions) {
+application.getConsumptions(10, function(err, consumptions) {
     // Todo
 });
 ```
@@ -18,17 +17,22 @@ application.getECardConsumptions(10)
 
 ```js
 var user; //已初始化
-user.on(Event.userTypes.eCardConsumption)
-  .then(function(consumption) {
+user.on('consumption', function(err, consumption) {
     console.log('饭卡于' + consumption.time + '在' + consumption.place + '消费了' + consumption.cost + '元');
 });
 ```
 
-## Static Fields / 静态字段
+## Structure / 组成
 
-Consumption 类型的所有公开静态字段。
-
-无。
+```js
+{
+  time: [Date <Thu Jul 02 2015 08:00:00 GMT+0800 (CST)>],
+  place: [String '校园6店硕士20#'],
+  cost: [float 4.40],
+  remain: [float 250.41],
+  user: [User user]
+}
+```
 
 ## Instance Fields / 实例字段
 
@@ -42,6 +46,16 @@ Signature / 字段签名：
 
 ```csharp
 public User user;
+// eg. 
+//{
+//  id: [String '2012019050031'],
+//  status: [String '登陆成功'],
+//  getCourses: [Function function],
+//  getExams: [Function function],
+//  getDetail: [Function function],
+//  getScores: [Function function],
+//  on: [Function function],
+//}
 ```
 
 ### time / 消费时间
@@ -51,7 +65,7 @@ public User user;
 Signature / 字段签名： 
 
 ```csharp
-public DateTime time;
+public Date time;  // eg. <Thu Jul 02 2015 09:30:00 GMT+0800 (CST)>
 ```
 
 ### place / 消费地点
@@ -61,7 +75,7 @@ public DateTime time;
 Signature / 字段签名： 
 
 ```csharp
-public string place;
+public string place;  // eg. '校园6店硕士20#'
 ```
 
 ### cost / 消费金额
@@ -71,8 +85,10 @@ public string place;
 Signature / 字段签名： 
 
 ```csharp
-public float cost;
+public float cost;  // eg. 4.40
 ```
+
+_注：若消费金额为负，则为充值事件。_
 
 ### remain / 余额
 
@@ -81,17 +97,5 @@ public float cost;
 Signature / 字段签名： 
 
 ```csharp
-public float remain;
+public float remain;  // eg. 250.41
 ```
-
-## Static Methods / 静态方法
-
-Consumption 类型的所有公开静态方法。
-
-无。
-
-## Instance Methods / 实例方法
-
-Consumption 类型的所有公开实例方法。
-
-无。
