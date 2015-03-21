@@ -199,11 +199,3 @@ public Exam exam;
 * [Exam](Exam)
 
 _注：可能为 null，如为当前学期课程或通过 `Application.searchForCourses` 查询返回。_
-
-
-
-## Methods / 方法组
-
-Course 类型的所有公开实例方法。
-
-无。
