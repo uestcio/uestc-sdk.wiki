@@ -35,54 +35,62 @@ _重要说明，每次使用 `require('uestc').single()` 产生的是相同的 `
 
 __推荐使用此方法。__
 
+## Structure / 组成
+
+```js
+{
+  identify: [Function function],
+  reset: [Function function],
+  searchForCourse: [Function function],
+  searchForPeople: [Function function],
+}
+```
 
 ## Methods / 方法组
 
 Application 类型的所有公开实例方法。
 
-### getLatestNotices / 获取最新公告
 
-获得一定数量的最新的公告列表。
+<!--### getLatestNotices / 获取最新公告
+
+获得一定数量的最新的公告列表（对象数组）。
 
 Signature / 函数签名： 
 
 ```csharp
-public Promise<List<Notice>> getLatestNotices(int limit, string type='all');
+public void getLatestNotices(int limit, string type, Function callback);
 ```
 
 * `limit` 为 __公告数量__ （ int / 整型 ），按公告发布时间由后向前计数。
-* `type` 为 __公告类型__ （ string / 公告类型字符串 ），默认为所有类型。
-* `返回值` 为 __返回公告列表的许诺__ （ [Promise](https://www.promisejs.org/)\<List\<[Notice](Notice)\>\> / 公告列表许诺 ）
+* `type` 为 __公告类型__ （ string / 公告类型字符串 ）
+* `callback` 为 __获取通告后的回调函数__ （ Function\<Error err, [Notice](Notice)\[\] notices\> / 函数 ）
+* `返回值` 为 __空__ （ void / 空类型 ）
 
 Example / 示例：
 
 ```js
 var application; //已初始化
-application.getLatestNotices(10, 'educationAdministartion')
-  .then(function(notices) {
-    console.log('公告标题：' + notice.title);
+application.getLatestNotices(10, '教学管理' ,function(err, notices) {
+  !err && console.log('最新的公告为《' + notices[0].title + '》');
+  // -> 最新的公告为《关于2011级体育选修II（体质测试）最后一次补测时间安排的通知》
 });
 ```
+-->
 
 ### identify / 登陆
 
-获得学号和密码对应的用户或其许诺。（自动尝试登陆 或 等待登陆结果）
+获得学号和密码对应的用户。
 
 Signature / 函数签名： 
 
 ```csharp
-public User identify(string username, string password);
-
-// or
-
-public Promise<User> identify(string username, string password, bool wait=true);
+public User identify(string username, string password, Function callback);
 ```
 
 * `username` 为 __用户学号__ （ string / 字符串 ）
 * `password` 为 __用户密码__ （ string / 字符串 ）
-* `wait` 为 __等待登陆结果__ （ bool / 布尔值 ）
-* `返回值1` 为 __该学号对应的用户__ （ [User](User) / 用户 ），当未传入 `wait` 或其为 `false` 时出现。
-* `返回值2` 为 __该学号对应的用户许诺__ （ [Promise](https://www.promisejs.org/)\<[User](User)\> / 用户许诺 ），当 `wait` 为 `true` 时出现。
+* `callback` 为 __登陆结果产生后的回调函数__ （ Function\<Error err, [User](User) user\> / 函数 ）
+* `返回值` 为 __该学号对应的用户__ （ [User](User) / 用户 ）
 
 Example / 示例：
 
@@ -91,34 +99,32 @@ var application; //已初始化
 var username = '2012019050031';
 var password = '123456';
 
-var user = application.identify(username, password); // The user is now login in the background
-
-// or
-
-application.identify(username, password, true).then(function (user) {
-    // The user is already logged in
+application.identify(username, password, function (err, user) {
+  !err && console.log('User ' + user.id + ' has logged in!');
+  // -> User 2012019050031 has logged in!  
 });
 ```
 
 ### searchForCourses / 查找课程
 
-获得含有指定条件的课程列表。
+获得含有指定条件的课程列表（对象数组）。
 
 Signature / 函数签名： 
 
 ```csharp
-public Promise<List<Person>> searchForCourses(object options);
+public void searchForCourses(object options, Function callback);
 ```
 
 * `options` 为 __课程条件__ （ object / 对象 ）
-* `返回值` 为 __含有该信息的课程列表的许诺__ （ [Promise](https://www.promisejs.org/)\<List\<[Person](Person)\>\> / 人员列表许诺 ）
+* `callback` 为 __获取课程后的回调函数__ （ Function\<Error err, [Course](Course)\[\] courses\> / 函数 ）
+* `返回值` 为 __空__ （ void / 空类型 ）
 
 options 的可能内容如下（ keys ）：
 
-* `name` : 课程全部或部分名称 （ string / 字符串 ）
+* `name` : 课程名称 （ string / 字符串 ）
 * `department` : 开课院系名称 （ string / 字符串 ）
 * `instructor` : 教师姓名 （ string / 字符串 ）
-* `grade` : 上课年级 （ int / 整型 ），为入学年份如 `2012` 或 年级如 `3` 。
+* `grade` : 上课年级 （ int / 整型 ），可为入学年份如 `2014` 或 年级如 `3` 。
 * `type` : 课程类别 （ string / 课程类型字符串 ）
 
 Example / 示例：
@@ -126,38 +132,39 @@ Example / 示例：
 ```js
 var application; //已初始化
 var options = {
-  instructor: '傅英定',
-  grade: 2014
+  instructor: '徐世中',
+  grade: 2013
 };
-application.searchForCourses(options)
-  .then(function(courses) {
-    console.log('傅英定总共在 2014 级教' + courses.length + '门课');
+application.searchForCourses(options ,function(err, courses) {
+  !err && console.log('徐世中总共在 2013 级教' + courses.length + '门课');
+  // -> 徐世中总共在 2013 级教 1 门课
 });
 ```
 
 
 ### searchForPeople / 查找人员
 
-获得含有指定信息的人员列表。
+获得含有指定信息的人员列表（对象数组）。
 
 Signature / 函数签名： 
 
 ```csharp
-public Promise<List<Person>> searchForPeople(string term, int limit=10);
+public void searchForPeople(string term, int limit, Function callback);
 ```
 
-* `term` 为 __人员信息__ （ string / 字符串 ），可以为全部或部分学号、全部或部分姓名、学院 / 部分名称等。
-* `limit` 为 __人数上限__ （ int / 整型 ），默认查询 10 人。
-* `返回值` 为 __含有该信息的人员列表的许诺__ （ [Promise](https://www.promisejs.org/)\<List\<[Person](Person)\>\> / 人员列表许诺 ）
+* `term` 为 __人员信息__ （ string / 字符串 ），可以为全部或部分学号、姓名、学院名称等。
+* `limit` 为 __人数上限__ （ int / 整型 ）
+* `callback` 为 __获取人员后的回调函数__ （ Function\<Error err, [Person](Person)\[\] people\> / 函数 ）
+* `返回值` 为 __空__ （ void / 空类型 ）
 
 Example / 示例：
 
 ```js
 var application; //已初始化
 var term = '2012019050';
-application.searchForPeople(term)
-  .then(function(people) {
-    console.log('2012级通信5班共有' + people.length + '人');
+application.searchForPeople(term, 100, function(people) {
+    !err && console.log('2012级通信5班共有 ' + people.length + ' 人');
+    // -> 2012级通信5班共有 29 人
 }); 
 ```
 
@@ -188,19 +195,17 @@ application.reset();
 Signature / 函数签名： 
 
 ```csharp
-public Promise<Unknown> on(string event);
-
-// or
-
-public Promise<Unknown> on(Enum<Application.events> event);
-```
+public void on(string event, Function callback);
 
 * `event` 为 __订阅的通知类型__ （ string / 应用事件字符串 ）
-* `返回值` 为 __订阅类型对应返回内容的许诺__ （ [Promise](https://www.promisejs.org/)\<Unknown\> / 与 `event` 的类型相关类型的许诺 ）
+* `callback` 为 __事件发生后的回调函数__ （ Function\<Error err, Unknown res\> / 函数 ）
+* `返回值` 为 __空__ （ void / 空类型 ）
 
 可订阅的内容有：
 
-* `notice` 为 __新通告发布__ ，订阅的返回类型为 （ [Notice](Notice) / 公告 ）
+* 暂无。
+
+<!-- * `notice` 为 __新通告发布__ ，订阅的返回类型为 （ [Notice](Notice) / 公告 ）-->
 
 Example / 示例：
 
@@ -208,12 +213,6 @@ Example / 示例：
 var application; //已初始化
 
 application.on('notice', function (notice) {
-  console.log('教务处发布了一篇名为《' + notice.title + '》的新公告');
-});
-
-// or
-
-application.on(Application.events.notice, function (notice) {
-  console.log('教务处发布了一篇名为《' + notice.title + '》的新公告');
+  !err && console.log('教务处发布了一篇名为《' + notice.title + '》的新公告');
 });
 ```
