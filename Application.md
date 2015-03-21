@@ -155,7 +155,7 @@ public void searchForPeople(string term, int limit, Function callback);
 
 * `term` 为 __人员信息__ （ `string` / 字符串 ），可以为全部或部分学号、姓名、学院名称等。
 * `limit` 为 __人数上限__ （ `int` / 整型 ）
-* `callback` 为 __获取人员后的回调函数__ （ `Function<Error err, `[`Person](Person)`[] people>` / 函数 ）
+* `callback` 为 __获取人员后的回调函数__ （ `Function<Error err, `[`Person`](Person)`[] people>` / 函数 ）
 * `返回值` 为 __空__ （ `void` / 空类型 ）
 
 Example / 示例：
@@ -215,5 +215,6 @@ var application; //已初始化
 
 application.on('notice', function (notice) {
   !err && console.log('教务处发布了一篇名为《' + notice.title + '》的新公告');
+  // -> 教务处发布了一篇名为《关于2011级体育选修II（体质测试）最后一次补测时间安排的通知》的新公告
 });
 ```
