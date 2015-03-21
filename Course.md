@@ -29,50 +29,18 @@ user.getCourses(2013, 1, function (err, courses) {
 ```js
 {
   id: [String 'E0100940.02'],
-  id: [String 'E0100940.02'],
-id: [String 'E0100940.02'],
-id: [String 'E0100940.02'],
-id: [String 'E0100940.02'],
-id: [String 'E0100940.02'],
-id: [String 'E0100940.02'],
-id: [String 'E0100940.02'],
-id: [String 'E0100940.02'],
-id: [String 'E0100940.02'],
-id: [String 'E0100940.02'],
-id: [String 'E0100940.02'],
+  code: [String 'E0100940'],
+  instructor: [String '徐世中'],
+  campus: [String '清水河校区'],
+  credit: [int 4],
+  type: [String '学科基础课'],
+  department: [String '通信与信息工程学院'],
+  semester: [Array [2014, 2015, 2]],
+  score: [Score {overall: 90, resit: null, final: 90, gpa: 4}],
+  exam: [Exam {date: [Date date], from: [Date date], to: [Date date], ...}],
+  durations: [Array [Duration {weeks: '111111111111111110000000', day: 5, ...}, ...]]
 }
 ```
-
-## Static Fields / 静态字段
-
-Course 类型的所有公开静态字段。
-
-
-### types / 类型枚举
-
-公告的所属类型。
-
-Signature / 字段签名： 
-
-```csharp
-public static Enum types;
-```
-
-* `publicDisciplinary` 为 __公共基础课__
-* `basicDisciplinary` 为 __学科基础课__
-* `basicDisciplinaryElective` 为 __学科基础课（选修）__
-* `practicalEducation` 为 __实践性教学__
-* `majorDisciplinary` 为 __专业核心课__
-* `majorElective` 为 __专业选修课__
-* `innovationCredit` 为 __创新学分__
-* `qualityElective` 为 __素质教育选修课__
-
-Example / 示例：
-
-```js
-var type = Course.types.basicDisciplinaryElective;
-```
-
 
 ## Instance Fields / 实例字段
 
@@ -85,7 +53,7 @@ Course 类型的所有公开实例字段。
 Signature / 字段签名： 
 
 ```csharp
-public string title;
+public string title; // eg. '计算机通信网'
 ```
 
 ### code / 课程代码
@@ -95,7 +63,7 @@ public string title;
 Signature / 字段签名： 
 
 ```csharp
-public string code;
+public string code; // eg. 'E0100940'
 ```
 
 ### id / 课程序号
@@ -105,17 +73,17 @@ public string code;
 Signature / 字段签名： 
 
 ```csharp
-public string id;
+public string id; // eg. 'E0100940.02'
 ```
 
-### instructor / 课程序号
+### instructor / 课程教师
 
 课程的教师姓名。
 
 Signature / 字段签名： 
 
 ```csharp
-public string instructor;
+public string instructor; // eg. '徐世中'
 ```
 
 ### credit / 课程学分
@@ -125,7 +93,7 @@ public string instructor;
 Signature / 字段签名： 
 
 ```csharp
-public int credit;
+public int credit; // eg. 4
 ```
 
 ### hours / 课程学时
@@ -135,7 +103,7 @@ public int credit;
 Signature / 字段签名： 
 
 ```csharp
-public int hours;
+public int hours; // eg. 64
 ```
 
 ### semester / 开课学期
@@ -145,10 +113,10 @@ public int hours;
 Signature / 字段签名： 
 
 ```csharp
-public List<int> semester;
+public int[] semester; // eg. [2014, 2015, 2]
 ```
 
-`[2013, 2014, 2]` 表示 _2013-2014学年第二学期_ 。
+`[2014, 2015, 2]` 表示 `2014-2015学年第二学期` 。
 
 ### type / 课程类型
 
@@ -157,7 +125,7 @@ public List<int> semester;
 Signature / 字段签名： 
 
 ```csharp
-public Enum<Course.types> type;
+public string type; // eg. '学科基础课'
 ```
 
 ### durations / 课程时段
@@ -167,7 +135,22 @@ public Enum<Course.types> type;
 Signature / 字段签名： 
 
 ```csharp
-public List<Duration> durations;
+public Duration[] durations; 
+// eg. 
+//[
+//  {
+//    weeks: '111111111111111110000000',
+//    day: 5,
+//    indexes: '000011110000',
+//    place: 'C215',
+//    fromWeek: 1,
+//    toWeek: 17,
+//    parity: 4,
+//    fromIndex: 5,
+//    toIndex: 8,
+//    span: 4
+//  }
+//]
 ```
 
 * [Duration](Duration)
@@ -180,6 +163,13 @@ Signature / 字段签名：
 
 ```csharp
 public Score score;
+// eg.
+//{
+//  overall: 90,
+//  resit: null,
+//  final: 90,
+//  gpa: 4
+//}
 ```
 
 * [Score](score)
@@ -188,23 +178,31 @@ _注：可能为 null，如为当前学期课程或通过 `Application.searchFor
 
 ### exam / 考试
 
-课程的考试安排信息。（可能为 Null）
+课程的考试安排信息。
 
 Signature / 字段签名： 
 
 ```csharp
 public Exam exam;
+// eg.
+//{
+//  date: [Date <2015-07-02>],
+//  from: [Date <2015-07-02 09:30:00>],
+//  to: [Date <2015-07-02 11:30:00>],
+//  description: '第19周 星期六(2015-07-02) 09:30-11:30',
+//  place: 'A402',
+//  seat: 22,
+//  status: '正常'
+//} 
 ```
 
 * [Exam](Exam)
 
-## Static Methods / 静态方法
+_注：可能为 null，如为当前学期课程或通过 `Application.searchForCourses` 查询返回。_
 
-Course 类型的所有公开静态方法。
 
-无。
 
-## Instance Methods / 实例方法
+## Methods / 方法组
 
 Course 类型的所有公开实例方法。
 
