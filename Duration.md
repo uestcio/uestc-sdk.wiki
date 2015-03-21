@@ -1,8 +1,8 @@
-# Duration Class / 课程记录类型
+# Duration Class / 课程时段类型
 
   SDK 系统的内建类型，用来表示 __课程时段__ 及其相关功能。
 
-## Existence / 来源
+## Existence / 宿处
 
 出现在 [Course](Course) 对象的 `durations` 字段中。
 
