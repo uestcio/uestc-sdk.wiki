@@ -11,6 +11,23 @@ var course; //已初始化
 var duration = course.durations[0];
 ```
 
+## Structure / 组成
+
+```js
+{
+  weeks: [String '111111111111111110000000'],
+  day: [int 5],
+  indexes: [String '000011110000'],
+  place: [String 'C215'],
+  fromWeek: [int 1],
+  toWeek: [int 17],
+  parity: [int 4],
+  fromIndex: [int 5],
+  toIndex: [int 8],
+  span: [int 4]
+}
+```
+
 ## Instance Fields / 实例字段
 
 Duration 类型的所有公开实例字段。
