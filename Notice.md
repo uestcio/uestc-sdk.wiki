@@ -2,6 +2,7 @@
 
   SDK 系统的内建类型，用来表示 __公告__ 及其相关功能。
 
+<!--
 ## Instantiation / 实例化
 
 可由 [Application](Application) 对象的 `getLatestNotices` 方法产生其列表。
@@ -9,9 +10,8 @@
 ```js
 var application; //已初始化
 var notice;
-application.getLatestNotices(1)
-  .then(function(notices) {
-    notice = notices[0];
+application.getLatestNotices(10, '教学管理', function(err, notices) {
+    //
 });
 ```
 
@@ -131,3 +131,4 @@ Notice 类型的所有公开静态方法。
 Notice 类型的所有公开实例方法。
 
 无。
+-->
