@@ -64,7 +64,7 @@ public void getLatestNotices(int limit, string type, Function callback);
 
 * `limit` 为 __公告数量__ （ `int` / 整型 ），按公告发布时间由后向前计数。
 * `type` 为 __公告类型__ （ `string` / 公告类型字符串 ）
-* `callback` 为 __获取通告后的回调函数__ （ `Function<Error err, `[`Notice`](Notice)`[] notices>` / 函数 ）
+* `callback` 为 __回调函数__ （ `Function<Error err, `[`Notice`](Notice)`[] notices>` / 函数 ）
 * `返回值` 为 __空__ （ `void` / 空类型 ）
 
 Example / 示例：
@@ -90,7 +90,7 @@ public User identify(string username, string password, Function callback);
 
 * `username` 为 __用户学号__ （ `string` / 字符串 ）
 * `password` 为 __用户密码__ （ `string` / 字符串 ）
-* `callback` 为 __登陆结果产生后的回调函数__ （ `Function<Error err, `[`User`](User)` user>` / 函数 ）
+* `callback` 为 __回调函数__ （ `Function<Error err, `[`User`](User)` user>` / 函数 ）
 * `返回值` 为 __该学号对应的用户__ （ [`User`](User) / 用户 ）
 
 Example / 示例：
@@ -117,7 +117,7 @@ public void searchForCourses(object options, Function callback);
 ```
 
 * `options` 为 __课程条件__ （ `object` / 对象 ）
-* `callback` 为 __获取课程后的回调函数__ （ `Function<Error err, `[`Course`](Course)`[] courses>` / 函数 ）
+* `callback` 为 __回调函数__ （ `Function<Error err, `[`Course`](Course)`[] courses>` / 函数 ）
 * `返回值` 为 __空__ （ `void` / 空类型 ）
 
 options 的可能内容如下（ keys ）：
@@ -155,7 +155,7 @@ public void searchForPeople(string term, int limit, Function callback);
 
 * `term` 为 __人员信息__ （ `string` / 字符串 ），可以为全部或部分学号、姓名、学院名称等。
 * `limit` 为 __人数上限__ （ `int` / 整型 ）
-* `callback` 为 __获取人员后的回调函数__ （ `Function<Error err, `[`Person`](Person)`[] people>` / 函数 ）
+* `callback` 为 __回调函数__ （ `Function<Error err, `[`Person`](Person)`[] people>` / 函数 ）
 * `返回值` 为 __空__ （ `void` / 空类型 ）
 
 Example / 示例：
@@ -199,7 +199,7 @@ Signature / 函数签名：
 public void on(string event, Function callback);
 
 * `event` 为 __订阅的通知类型__ （ `string` / 应用事件字符串 ）
-* `callback` 为 __事件发生后的回调函数__ （ `Function<Error err, Unknown res>` / 函数 ）
+* `callback` 为 __回调函数__ （ `Function<Error err, Unknown res>` / 函数 ）
 * `返回值` 为 __空__ （ `void` / 空类型 ）
 
 可订阅的内容有：
