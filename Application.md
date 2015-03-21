@@ -40,6 +40,7 @@ __推荐使用此方法。__
 ```js
 {
   identify: [Function function],
+  on: [Function function],
   reset: [Function function],
   searchForCourse: [Function function],
   searchForPeople: [Function function],
