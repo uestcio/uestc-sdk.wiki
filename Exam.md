@@ -104,7 +104,7 @@ public Date to;  // eg. <Thu Jul 02 2015 11:30:00 GMT+0800 (CST)>
 Signature / 字段签名： 
 
 ```csharp
-public string description;  eg. '第19周 星期六(2015-01-10) 09:30-11:30'
+public string description;  //eg. '第19周 星期六(2015-01-10) 09:30-11:30'
 ```
 
 ### place / 教室
@@ -114,7 +114,7 @@ public string description;  eg. '第19周 星期六(2015-01-10) 09:30-11:30'
 Signature / 字段签名： 
 
 ```csharp
-public string place;  eg. 'A402'
+public string place;  //eg. 'A402'
 ```
 
 ### seat / 座位号
@@ -124,7 +124,7 @@ public string place;  eg. 'A402'
 Signature / 字段签名： 
 
 ```csharp
-public int seat;  eg. 17
+public int seat;  //eg. 17
 ```
 
 ### status / 考试情况
@@ -134,5 +134,5 @@ public int seat;  eg. 17
 Signature / 字段签名： 
 
 ```csharp
-public string status;  eg. '正常'
+public string status;  //eg. '正常'
 ```
