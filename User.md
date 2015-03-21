@@ -37,7 +37,7 @@ User 类型的所有公开实例方法。
 
 ### getCourses / 获取课程列表
 
-获取该用户的课程列表。
+获取该用户的课程列表（对象数组）。
 
 Signature / 函数签名： 
 
@@ -45,9 +45,9 @@ Signature / 函数签名：
 public void getCourses(int grade, int semester, Function callback);
 ```
 
-* `grade` 为 __课程所在学年__ （ `int` / 整型 ），默认为 0（所有学年）。 
-* `semester` 为 __课程所在学期__ （ `int` / 整型 ），默认为 0（所有学期）。
-* `callback` 为 __获取课程后的回调函数__ （ `Function<Error err, `[`Course`](Course)`[] courses>` / 函数 ）
+* `grade` 为 __课程所在学年__ （ `int` / 整型 ），`0` 表示所有学年。
+* `semester` 为 __课程所在学期__ （ `int` / 整型 ），`0` 表示所有学期。
+* `callback` 为 __回调函数__ （ `Function<Error err, `[`Course`](Course)`[] courses>` / 函数 ）
 * `返回值` 为 __空__ （ `void` / 空类型 ）
 
 
@@ -56,13 +56,90 @@ Example / 示例：
 ```js
 var user; //已初始化
 user.getCourses(2012, 1, function(err, courses) {
-  !err && console.log(user.id + '在 2012-2013 学年第 1 学期共有 ' + courses.lenth + ' 门课';
+  !err && console.log(user.id + ' 在 2012-2013 学年第 1 学期共有 ' + courses.lenth + ' 门课';
   // -> 2012019050031 在 2012-2013 学年第 1 学期共有 8 门课
 });
 ```
 
+### getExams / 获取考试安排列表
+
+获取该用户的考试安排列表（对象数组）。
+
+Signature / 函数签名： 
+
+```csharp
+public void getExams(int grade, int semester, Function callback);
+```
+
+* `grade` 为 __课程所在学年__ （ `int` / 整型 ），`0` 表示所有学年。 
+* `semester` 为 __课程所在学期__ （ `int` / 整型 ），`0` 表示所有学期。
+* `callback` 为 __回调函数__ （ `Function<Error err, `[`Exam`](Exam)`[] exams>` / 函数 ）
+* `返回值` 为 __空__ （ `void` / 空类型 ）
+
+
+Example / 示例：
+
+```js
+var user; //已初始化
+user.getExams(2012, 1, function(err, exams) {
+  !err && console.log(user.id + ' 在 2012-2013 学年第 1 学期共有 ' + exams.lenth + ' 门考试';
+  // -> 2012019050031 在 2012-2013 学年第 1 学期共有 8 门考试
+});
+```
+
+
+### getDetail / 获取学生资料
+
+获取该用户的详细资料。
+
+Signature / 函数签名： 
+
+```csharp
+public void getDetail(Function callback);
+```
+
+* `callback` 为 __回调函数__ （ `Function<Error err, `[`Detail`](Detail)` detail>` / 函数 ）
+* `返回值` 为 __空__ （ `void` / 空类型 ）
+
+
+Example / 示例：
+
+```js
+var user; //已初始化
+user.getDetail(2012, 1, function(err, detail) {
+  !err && console.log(user.id + ' 的英文名为 ' + detail.englishName;
+  // -> 2012019050031 的英文名为 Gao FuShuai
+});
+```
+
+### getScores / 获取成绩列表
+
+获取该用户的成绩列表（对象数组）。
+
+Signature / 函数签名： 
+
+```csharp
+public void getScores(int grade, int semester, Function callback);
+```
+
+* `grade` 为 __课程所在学年__ （ `int` / 整型 ），`0` 表示所有学年。 
+* `semester` 为 __课程所在学期__ （ `int` / 整型 ），`0` 表示所有学期。
+* `callback` 为 __回调函数__ （ `Function<Error err, `[`Score`](Score)`[] scores>` / 函数 ）
+* `返回值` 为 __空__ （ `void` / 空类型 ）
+
+
+Example / 示例：
+
+```js
+var user; //已初始化
+user.getScores(2012, 1, function(err, scores) {
+  !err && console.log(user.id + '在 2012-2013 学年第 1 学期共出了 ' + scores.lenth + ' 门成绩';
+  // -> 2012019050031 在 2012-2013 学年第 1 学期共出了 8 门成绩
+});
+```
+
 <!--
-### getECardConsumption / 获取一卡通消费列表
+### getConsumptions / 获取一卡通消费列表
 
 获取该用户的一卡通消费列表。
 
@@ -86,93 +163,30 @@ user.getECardConsumption(20)
 ```
 -->
 
-### getName / 获取姓名
-
-获取该用户的姓名信息。
-
-Signature / 函数签名： 
-
-```csharp
-public string getName();
-```
-
-* `返回值` 为 __该用户对应的姓名__ （ string / 字符串 ）
-
-Example / 示例：
-
-```js
-var user; //已初始化
-var name = user.getName();
-```
-
-
-### getNumber / 获取学号
-
-获取该用户的学号信息。
-
-Signature / 函数签名： 
-
-```csharp
-public string getNumber();
-```
-
-* `返回值` 为 __该用户对应的学号__ （ string / 字符串 ）
-
-Example / 示例：
-
-```js
-var user; //已初始化
-var number = user.getNumber();
-```
-
-
-### reset / 重置
-
-将当前的 User 重新设置为初始状态。
-
-Signature / 函数签名： 
-
-```csharp
-public void reset();
-```
-
-* `返回值` 为 __空__ （ void / 空 ）
-
-Example / 示例：
-
-```js
-var user; //已初始化
-user.reset();
-```
 
 ### on / 订阅事件通知
 
-订阅该用户的指定事件通知。
+订阅该应用程序的指定事件通知。
 
 Signature / 函数签名： 
 
 ```csharp
-public Promise<Unknown> on(string event);
+public void on(string event, Function callback);
 
-// or
+* `event` 为 __订阅的通知类型__ （ `string` / 应用事件字符串 ）
+* `callback` 为 __回调函数__ （ `Function<Error err, Unknown res>` / 函数 ）
+* `返回值` 为 __空__ （ `void` / 空类型 ）
 
-public Promise<Unknown> on(Enum<User.events> event);
-```
+可订阅的内容有：
 
-* `event` 为 __订阅的通知类型__ （ string / 字符串 | Enum\<User.events\> / 用户事件枚举 ）
-* `返回值` 为 __订阅类型对应返回值的许诺__ （ [Promise](https://www.promisejs.org/)\<Unknown\> / 与 type 的类型相关的订阅返回值许诺 ）
-
-可选的订阅类型有：
-
-* `score` 为 __新成绩发布__ ，对应订阅的返回类型为 （ [Score](Score) / 课程记录 ）
-* `exam` 为 __新考试信息发布__ ，对应订阅的返回类型为 （ [Exam](Exam) / 考试 ）
-
-<!-- * `consumption` 为 __新一卡通消费__ ，对应订阅的返回类型为 （ [Consumption](Consumption) / 消费 ）-->
+* `score` 为 __新成绩发布__ ，对应订阅的返回类型为 （ [`Score`](Score) / 课程记录 ）
+* `exam` 为 __新考试信息发布__ ，对应订阅的返回类型为 （ [`Exam`](Exam) / 考试 ）
 
 Example / 示例：
 
 ```js
 var user; //已初始化
+
 user.on('score', function(err, score) {
   !err && console.log('课程《' + score.course.title + '》的成绩出了，为 ' + score.final + ' 分');
 });
