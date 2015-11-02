@@ -42,7 +42,7 @@ $ npm run test-ci
 
 ```js
 var sdk = require('uestc');
-var app = sdk.getApp();
+var app = sdk.single();
 ```
 
 * sdk 变量为 [Sdk](Sdk) 静态类。
